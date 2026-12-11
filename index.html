@@ -1,1034 +1,1214 @@
-gradient-to-r from-rose-700 via-red-600 to-rose-700 text-white py-2 px-4 text-sm font-medium border-b border-rose-500/30">
-<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-<div class="flex items-center justify-center sm:justify-start gap-2">
-<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-white text-rose-700 animate-pulse">জরুরি নোটিশ</span>
-<span>আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত • নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।</span>
-</div>
-<a href="#tracking-section" class="underline font-bold hover:text-amber-200 whitespace-nowrap">এখনই ট্র্যাক করুন →</a>
-</div>
-</div>
-<!-- Header / Navigation -->
-<header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
-<div class="flex items-center gap-3">
-<div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-600 to-red-800 flex items-center justify-center shadow-lg shadow-rose-600/30 border border-rose-400/30 shrink-0">
-<i data-lucide="newspaper" class="w-6 h-6 text-white"></i>
-</div>
-<div>
-<div class="flex items-center gap-2">
-<h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white">দৈনিক জনতার রাষ্ট্রবার্তা</h1>
-<span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-GOVT. REGISTERED
-</span>
-</div>
-<p class="text-xs text-slate-400">Official Parcel Tracking & Representative Management System</p>
-</div>
-</div>
-<nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
-<a href="#tracking-section" class="hover:text-rose-400 transition">পার্সেল ট্র্যাকিং</a>
-<a href="#features-section" class="hover:text-rose-400 transition">ডিজিটাল সুযোগ-সুবিধা</a>
-<a href="#instructions-section" class="hover:text-rose-400 transition">গ্রহণ নির্দেশনা</a>
-<a href="#account-section" class="hover:text-rose-400 transition">প্রতিনিধি অ্যাকাউন্ট</a>
-</nav>
-<!-- Voice Control Pill -->
-<div class="flex items-center gap-2">
-<button 
-type="button" 
-id="voiceToggleBtn" 
-onclick="toggleVoiceNarration()" 
-class="inline-flex items-center gap-2 bg-slate-800/95 hover:bg-slate-700 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-lg transition cursor-pointer"
-title="ভয়েস গাইড চালু বা বন্ধ করুন"
->
-<div id="waveIndicator" class="flex items-center gap-0.5 h-4 paused-wave">
-<span class="wave-bar"></span>
-<span class="wave-bar"></span>
-<span class="wave-bar"></span>
-<span class="wave-bar"></span>
-</div>
-<span id="voiceBtnText">ভয়েস শুনুন</span>
-</button>
-<a href="#tracking-section" class="hidden sm:inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-lg shadow-rose-600/25 transition">
-<i data-lucide="search" class="w-4 h-4"></i>
-<span>পার্সেল খুঁজুন</span>
-</a>
-</div>
-</div>
-</header>
-<!-- Live Voice Subtitle / Status Bar -->
-<div id="voiceCaptionBar" class="bg-slate-900/95 border-b border-emerald-500/25 py-2 px-4 transition-all">
-<div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
-<div class="flex items-center gap-2.5 text-emerald-300">
-<i data-lucide="volume-2" class="w-4 h-4 shrink-0 text-emerald-400 animate-pulse"></i>
-<span id="voiceLiveText" class="font-medium text-slate-200">
-স্বাগতম! ওয়েবসাইটের নির্দেশনা ও তথ্যগুলো স্বয়ংক্রিয়ভাবে ভয়েসের মাধ্যমে শোনানো হচ্ছে...
-</span>
-</div>
-<div class="flex items-center gap-2 shrink-0">
-<button type="button" onclick="restartVoiceNarration()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition cursor-pointer">
-আবার শুনুন
-</button>
-<button type="button" onclick="stopVoiceNarration()" class="px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 text-xs border border-rose-700/50 transition cursor-pointer">
-বন্ধ করুন
-</button>
-</div>
-</div>
-</div>
-<!-- Hero & Primary Search Section -->
-<section id="tracking-section" class="relative pt-10 pb-16 sm:pt-14 sm:pb-20 hero-glow">
-<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-<!-- Official Badge & Title -->
-<div class="text-center max-w-4xl mx-auto mb-8">
-<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold mb-4 shadow-lg">
-<i data-lucide="badge-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-<span>আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত • নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে</span>
-</div>
-<h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
-আপনার গুরুত্বপূর্ণ সাংবাদিক ডকুমেন্ট ও <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-rose-500 to-amber-400">পার্সেল গ্রহণ করুন</span>
-</h2>
-<p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
-আপনার নিবন্ধিত মোবাইল নম্বর দিয়ে পার্সেলের বর্তমান অবস্থা অনুসন্ধান করুন এবং পার্সেল গ্রহণের পর প্রাপ্য ডিজিটাল নিউজরুম, প্রেস আইডি কার্ড ও প্রশাসনিক সুযোগ-সুবিধা সম্পর্কে বিস্তারিত জানুন।
-</p>
-</div>
-<!-- Main Search Box -->
-<div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-700/70 max-w-4xl mx-auto relative overflow-hidden">
-<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-rose-600 via-amber-500 to-emerald-500"></div>
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
-<div>
-<h3 class="text-xl font-bold text-white flex items-center gap-2">
-<i data-lucide="package-search" class="w-5 h-5 text-rose-500"></i>
-আপনার তথ্য অনুসন্ধান করুন
-</h3>
-<p class="text-xs sm:text-sm text-slate-400">মোবাইল নম্বর দিয়ে পার্সেল ট্র্যাক করুন (যেমন: 01889900018)</p>
-</div>
-<div class="inline-flex items-start sm:items-center gap-2 bg-gradient-to-r from-emerald-500/15 to-amber-500/15 text-amber-200 px-3.5 py-2 rounded-xl border border-amber-400/35 text-xs font-semibold leading-snug max-w-md">
-<i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 sm:mt-0"></i>
-<span>আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে</span>
-</div>
-</div>
-<form id="trackingForm" class="flex flex-col sm:flex-row gap-3">
-<div class="relative flex-1">
-<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-<i data-lucide="phone" class="w-5 h-5 text-slate-400"></i>
-</div>
-<input 
-type="text" 
-id="phoneInput" 
-placeholder="আপনার নিবন্ধিত মোবাইল নম্বর লিখুন (১১ ডিজিট)..." 
-class="w-full pl-12 pr-4 py-4 bg-slate-900/90 border border-slate-700 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/25 rounded-xl text-white placeholder-slate-500 text-base sm:text-lg outline-none transition"
-required
->
-</div>
-<button 
-type="submit" 
-class="bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 transition cursor-pointer text-base sm:text-lg whitespace-nowrap"
->
-<i data-lucide="search" class="w-5 h-5"></i>
-<span>তথ্য অনুসন্ধান করুন</span>
-</button>
-</form>
-<!-- Quick Test Samples -->
-<div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-<span>নমুনা নম্বর দিয়ে পরীক্ষা করুন:</span>
-<button type="button" onclick="quickSearch('01889900018')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">01889900018</button>
-<button type="button" onclick="quickSearch('01332718231')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">01332718231</button>
-<button type="button" onclick="quickSearch('01356444809')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">01356444809</button>
-<button type="button" onclick="quickSearch('01737200221')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">01737200221</button>
-</div>
-</div>
-<!-- Dynamic Search Result Container -->
-<div id="resultContainer" class="hidden mt-8 max-w-4xl mx-auto">
-<!-- Populated dynamically via JS -->
-</div>
-<!-- Error / Not Found Message -->
-<div id="notFoundContainer" class="hidden mt-8 max-w-2xl mx-auto glass-panel border border-rose-500/40 rounded-2xl p-6 text-center">
-<div class="w-12 h-12 rounded-full bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto mb-3">
-<i data-lucide="alert-circle" class="w-6 h-6"></i>
-</div>
-<h4 class="text-lg font-bold text-white mb-1">দুঃখিত! এই মোবাইল নম্বরে কোনো পার্সেল পাওয়া যায়নি</h4>
-<p class="text-sm text-slate-400 mb-4">অনুগ্রহ করে আপনার আবেদনের সময় ব্যবহৃত সঠিক ১১ ডিজিটের মোবাইল নম্বরটি যাচাই করে পুনরায় চেষ্টা করুন।</p>
-<a href="#account-section" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300">
-<i data-lucide="headphones" class="w-4 h-4"></i>
-<span>অফিসিয়াল সাপোর্ট সেন্টারে যোগাযোগ করুন</span>
-</a>
-</div>
-</div>
-</section>
-<!-- Homepage Main Notice Banner -->
-<section class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-<div class="glass-panel rounded-2xl p-6 sm:p-8 border-l-4 border-l-amber-500 urgent-pulse relative overflow-hidden">
-<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-<div class="space-y-3">
-<div class="inline-flex items-center gap-2 text-amber-400 font-bold text-sm">
-<i data-lucide="bell-ring" class="w-4 h-4"></i>
-<span>হোমপেজের প্রধান নোটিশ • অত্যন্ত গুরুত্বপূর্ণ</span>
-</div>
-<h3 class="text-2xl font-bold text-white">সম্মানিত প্রিয় প্রতিনিধি ও সদস্য</h3>
-<p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-আপনার মূল্যবান পার্সেলটি ইতোমধ্যে আপনার ঠিকানায় পাঠানো হয়েছে। অনুগ্রহ করে কুরিয়ার ডেলিভারি ম্যানের কাছ থেকে আপনার গুরুত্বপূর্ণ পার্সেলটি ব্যক্তিগতভাবে গ্রহণ করুন।
-<span class="text-amber-300 font-medium">পার্সেলটি হাতে পাওয়ার পর আপনার সাংবাদিকতার প্রয়োজনীয় ডকুমেন্ট, নিজস্ব প্রতিনিধি অ্যাকাউন্ট, নিউজ আপলোড সিস্টেম, ফটোকার্ড তৈরি, সংবাদ প্রকাশ এবং প্রশাসনিক থেকে শুরু করে প্রতিটি ডিজিটাল সুযোগ-সুবিধা ব্যবহারের সম্পূর্ণ নিয়ম আপনাকে বুঝিয়ে দেওয়া হবে।</span>
-</p>
-<p class="text-emerald-300 text-xs sm:text-sm font-semibold">
-★ আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।
-</p>
-</div>
-<div class="shrink-0 w-full lg:w-auto">
-<div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-center">
-<p class="text-xs text-amber-300 font-semibold uppercase tracking-wider mb-1">নির্ধারিত COD পরিমাণ</p>
-<p class="text-3xl font-bold text-white">৭৭০ <span class="text-base font-normal text-slate-300">টাকা</span></p>
-<p class="text-xs text-slate-400 mt-1">পার্সেল গ্রহণ করে যাত্রা শুরু করুন</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Section 4: Digital Features & Facilities -->
-<section id="features-section" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-<div class="text-center max-w-3xl mx-auto mb-12">
-<span class="text-rose-400 font-semibold text-sm tracking-wide uppercase">পার্সেল গ্রহণের পর প্রাপ্য সুবিধাসমূহ</span>
-<h2 class="text-2xl sm:text-4xl font-bold text-white mt-2 mb-3">
-পার্সেল হাতে পাওয়ার পর উপভোগ করুন আধুনিক ডিজিটাল সাংবাদিকতার অভিজ্ঞতা
-</h2>
-<p class="text-slate-400 text-sm sm:text-base">
-প্রতিনিধি ব্যবস্থাপনা এখন আরও সহজ, দ্রুত ও স্মার্ট! সংবাদ লেখা থেকে শুরু করে ফটোকার্ড, ফেসবুক শেয়ার, সাংবাদিক ব্যবস্থাপনা, বিজ্ঞাপন ও সংবাদ প্রকাশ—সবকিছু এক প্ল্যাটফর্মে।
-</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-<!-- Card 1: AI Newsroom -->
-<div class="glass-card rounded-2xl p-6 sm:p-7">
-<div class="flex items-center gap-3.5 mb-5">
-<div class="w-12 h-12 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-<i data-lucide="bot" class="w-6 h-6"></i>
-</div>
-<div>
-<h3 class="text-xl font-bold text-white">🤖 AI নিউজরুম ও অটোমেশন</h3>
-<p class="text-xs text-slate-400">স্মার্ট সংবাদ লেখা ও স্বয়ংক্রিয় প্রকাশনা সিস্টেম</p>
-</div>
-</div>
-<ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-300">
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> AI প্রযুক্তির মাধ্যমে নিউজ রাইটিং</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> অডিও সংবাদ আপলোড</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> ভিডিও সংবাদ আপলোড</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> স্বয়ংক্রিয় QR Code তৈরি</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> নিজস্ব অ্যাকাউন্ট থেকে সংবাদ ব্যবস্থাপনা</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> সংবাদ সম্পাদনা ও প্রকাশের ব্যবস্থাপনা</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> ডিজিটাল সংবাদ আর্কাইভ</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> অটোমেটেড নিউজ ওয়ার্কফ্লো</li>
-</ul>
-</div>
-<!-- Card 2: Photocard & Social Media -->
-<div class="glass-card rounded-2xl p-6 sm:p-7">
-<div class="flex items-center gap-3.5 mb-5">
-<div class="w-12 h-12 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400">
-<i data-lucide="image" class="w-6 h-6"></i>
-</div>
-<div>
-<h3 class="text-xl font-bold text-white">🖼️ ফটোকার্ড ও সোশ্যাল মিডিয়া</h3>
-<p class="text-xs text-slate-400">এক ক্লিকে ব্র্যান্ডেড ফটোকার্ড ও ডিজিটাল কাটিং</p>
-</div>
-</div>
-<ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-300">
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> আনলিমিটেড ফটোকার্ড টেমপ্লেট</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> নিজস্ব সংবাদ দিয়ে ফটোকার্ড তৈরি</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> ফটোকার্ডে বিজ্ঞাপন প্রদর্শনের সুবিধা</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> ডিজিটাল পেপার কাটিং</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Facebook Share Branding</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> নিউজ ব্যানার ও প্রচারণামূলক ডিজাইন</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> সংবাদভিত্তিক ছবি ও গ্যালারি</li>
-</ul>
-</div>
-<!-- Card 3: Journalist Management System -->
-<div class="glass-card rounded-2xl p-6 sm:p-7">
-<div class="flex items-center gap-3.5 mb-5">
-<div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-<i data-lucide="id-card" class="w-6 h-6"></i>
-</div>
-<div>
-<h3 class="text-xl font-bold text-white">🪪 সাংবাদিক ব্যবস্থাপনা সিস্টেম</h3>
-<p class="text-xs text-slate-400">QR ভেরিফাইড আইডি কার্ড ও প্রতিনিধি ড্যাশবোর্ড</p>
-</div>
-</div>
-<ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-300">
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> নিজস্ব প্রতিনিধি অ্যাকাউন্ট ও ড্যাশবোর্ড</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> প্রতিনিধি নিবন্ধন ও প্রোফাইল ব্যবস্থাপনা</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> সংবাদ জমা ও সম্পাদকের অনুমোদন</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> OTP ভেরিফিকেশন নিরাপত্তা</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> QR Code-সহ ডিজিটাল ID Card</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> SMS ও ইমেইল নোটিফিকেশন</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> জেলা ও উপজেলা ভিত্তিক ব্যবস্থাপনা</li>
-</ul>
-</div>
-<!-- Card 4: Live Media & Multimedia -->
-<div class="glass-card rounded-2xl p-6 sm:p-7">
-<div class="flex items-center gap-3.5 mb-5">
-<div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
-<i data-lucide="tv" class="w-6 h-6"></i>
-</div>
-<div>
-<h3 class="text-xl font-bold text-white">📺 লাইভ মিডিয়া ও মাল্টিমিডিয়া</h3>
-<p class="text-xs text-slate-400">সরাসরি সম্প্রচার ও মাল্টিমিডিয়া সাংবাদিকতা</p>
-</div>
-</div>
-<ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-300">
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Live TV ও IPTV সম্প্রচার</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Online Radio সংযুক্তি</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Video News ও Photo Story</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Photo Gallery ও আর্কাইভ</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Opinion ও মতামত প্রকাশ</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Online Poll ও Reaction</li>
-<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> জেলা-উপজেলা ভিত্তিক সংবাদ প্রকাশ</li>
-</ul>
-</div>
-</div>
-<!-- Card 5: Legal, Administrative & Professional Support + 100+ Counter -->
-<div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
-<div class="lg:col-span-2 glass-card rounded-2xl p-6 sm:p-7">
-<div class="flex items-center gap-3.5 mb-4">
-<div class="w-12 h-12 rounded-xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-sky-400">
-<i data-lucide="scale" class="w-6 h-6"></i>
-</div>
-<div>
-<h3 class="text-xl font-bold text-white">⚖️ আইনি, প্রশাসনিক ও পেশাগত সহযোগিতা</h3>
-<p class="text-xs text-slate-400">মাঠপর্যায়ের সাংবাদিকতায় প্রাতিষ্ঠানিক দিকনির্দেশনা</p>
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-300 mb-4">
-<div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> সাংবাদিকতার প্রয়োজনীয় প্রশাসনিক তথ্য ও নির্দেশনা</div>
-<div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> সংবাদ সংগ্রহ ও প্রকাশের নীতিমালা</div>
-<div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> সাংবাদিকতার পেশাগত প্রশিক্ষণ ও গাইডলাইন</div>
-<div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> সংবাদ সংশোধন ও অভিযোগ ব্যবস্থাপনা</div>
-<div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> নির্বাচনী সংবাদ ও মাঠপর্যায়ের প্রতিবেদনে সহযোগিতা</div>
-<div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> প্রযোজ্য নিয়ম অনুযায়ী পরিচয় যাচাই ও প্রত্যয়ন</div>
-</div>
-<div class="p-3.5 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs text-slate-300 leading-relaxed">
-<strong class="text-emerald-400">বিশেষ ঘোষণা:</strong> আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে। সরকারি সুযোগ-সুবিধা, নির্বাচনী দায়িত্ব ও প্রশাসনিক স্বীকৃতির ক্ষেত্রে সংশ্লিষ্ট কর্তৃপক্ষের নীতিমালা ও অনুমোদন প্রযোজ্য।
-</div>
-</div>
-<div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-center items-center text-center bg-gradient-to-br from-rose-950/50 via-slate-900 to-slate-900 border border-rose-500/30">
-<div class="text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-rose-400 mb-2">
-১০০+
-</div>
-<h4 class="text-xl font-bold text-white mb-2">আরও ১০০টির বেশি ডিজিটাল সুবিধা</h4>
-<p class="text-sm text-slate-300 leading-relaxed">
-প্রতিনিধিদের কাজ সহজ করতে অতিরিক্ত ফিচার ও টুলস পর্যায়ক্রমে যুক্ত করা হচ্ছে। পার্সেল গ্রহণের পর প্রতিটি টুলসের ব্যবহারবিধি ধাপে ধাপে বুঝিয়ে দেওয়া হবে।
-</p>
-</div>
-</div>
-</section>
-<!-- Section 5 & 6: Parcel Receiving Instructions & Account Dashboard Modules -->
-<section id="instructions-section" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-<!-- Parcel Receiving Special Instructions -->
-<div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-700/70">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 text-xs font-bold mb-3">
-<i data-lucide="package-check" class="w-4 h-4"></i>
-<span>জরুরি করণীয়</span>
-</div>
-<h3 class="text-2xl font-bold text-white mb-2">পার্সেল গ্রহণের জন্য বিশেষ নির্দেশনা</h3>
-<p class="text-sm text-slate-400 mb-6">আপনার জন্য পাঠানো গুরুত্বপূর্ণ সাংবাদিকতার ডকুমেন্ট ও প্রয়োজনীয় সামগ্রী যথাযথভাবে বুঝে নিন:</p>
-<div class="space-y-4">
-<div class="flex items-start gap-3.5">
-<div class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">১</div>
-<p class="text-slate-200 text-sm sm:text-base">কুরিয়ার ডেলিভারি ম্যানের ফোন কল গুরুত্বসহকারে গ্রহণ করুন।</p>
-</div>
-<div class="flex items-start gap-3.5">
-<div class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">২</div>
-<p class="text-slate-200 text-sm sm:text-base">ডেলিভারি ম্যানের কাছ থেকে পার্সেলটি ব্যক্তিগতভাবে গ্রহণ করুন (COD: ৭৭০ টাকা)।</p>
-</div>
-<div class="flex items-start gap-3.5">
-<div class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">৩</div>
-<p class="text-slate-200 text-sm sm:text-base">পার্সেলের ভেতরে থাকা প্রেস আইডি কার্ড, ডকুমেন্ট ও সামগ্রী যাচাই করুন।</p>
-</div>
-<div class="flex items-start gap-3.5">
-<div class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">৪</div>
-<p class="text-slate-200 text-sm sm:text-base">পার্সেল গ্রহণের পর প্রতিনিধি ব্যবস্থাপনা, সংবাদ আপলোড ও প্রশাসনিক নিয়মাবলি বুঝে নিন।</p>
-</div>
-<div class="flex items-start gap-3.5">
-<div class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">৫</div>
-<p class="text-slate-200 text-sm sm:text-base">যেকোনো প্রয়োজনে পত্রিকার অফিসিয়াল যোগাযোগ মাধ্যমে সরাসরি যোগাযোগ করুন।</p>
-</div>
-</div>
-<div class="mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm font-medium flex items-center gap-3">
-<i data-lucide="sparkles" class="w-5 h-5 shrink-0"></i>
-<span>অনুগ্রহ করে দ্রুত আপনার মূল্যবান পার্সেলটি গ্রহণ করে ডিজিটাল সাংবাদিকতার যাত্রা শুরু করুন।</span>
-</div>
-</div>
-<!-- Section 6: Account Activation Preview -->
-<div id="account-section" class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-700/70">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold mb-3">
-<i data-lucide="user-check" class="w-4 h-4"></i>
-<span>পার্সেল গ্রহণের পর সক্রিয় হবে</span>
-</div>
-<h3 class="text-2xl font-bold text-white mb-2">আপনার নিজস্ব সাংবাদিক অ্যাকাউন্ট প্রস্তুত!</h3>
-<p class="text-sm text-slate-400 mb-6">পার্সেল গ্রহণের পর প্রতিনিধিরা পাবেন নিজস্ব অ্যাকাউন্ট ম্যানেজমেন্ট সিস্টেম। ড্যাশবোর্ডে যে মডিউলগুলো থাকবে:</p>
-<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
-<i data-lucide="layout-dashboard" class="w-4 h-4 text-rose-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">Personal Dashboard</span>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
-<i data-lucide="user" class="w-4 h-4 text-sky-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">My Profile</span>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
-<i data-lucide="file-text" class="w-4 h-4 text-amber-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">My News</span>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
-<i data-lucide="upload-cloud" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">Upload News</span>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
-<i data-lucide="video" class="w-4 h-4 text-purple-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">Audio & Video</span>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
-<i data-lucide="image-plus" class="w-4 h-4 text-pink-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">Photo Card Maker</span>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
-<i data-lucide="badge-check" class="w-4 h-4 text-cyan-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">My ID Card</span>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
-<i data-lucide="qr-code" class="w-4 h-4 text-indigo-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">QR Verification</span>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
-<i data-lucide="check-square" class="w-4 h-4 text-lime-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">Approval Status</span>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
-<i data-lucide="bell" class="w-4 h-4 text-orange-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">Notification Center</span>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5 col-span-2 sm:col-span-2">
-<i data-lucide="life-buoy" class="w-4 h-4 text-rose-400 shrink-0"></i>
-<span class="text-xs sm:text-sm font-medium text-slate-200">24/7 Representative Support Center</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Footer -->
-<footer class="mt-12 border-t border-slate-800/80 bg-slate-950/90 py-10 px-4 sm:px-6 lg:px-8">
-<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-<div>
-<h4 class="text-lg font-bold text-white">দৈনিক জনতার রাষ্ট্রবার্তা</h4>
-<p class="text-xs text-slate-400 mt-1">
-আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।
-</p>
-<p class="text-[11px] text-slate-500 mt-1">
-জাতীয় দৈনিক জনতার রাষ্ট্রবার্তা পত্রিকার পক্ষ থেকে সাংবাদিক, প্রতিনিধি ও সদস্যদের জন্য পরিচালিত অফিসিয়াল পার্সেল ট্র্যাকিং এবং প্রতিনিধি ব্যবস্থাপনা সিস্টেম।
-</p>
-</div>
-<div class="text-xs text-slate-400">
-<p>© ২০২৬ দৈনিক জনতার রাষ্ট্রবার্তা। সর্বস্বত্ব সংরক্ষিত।</p>
-<p class="mt-1 text-slate-500">Official Parcel & Representative Management Portal</p>
-</div>
-</div>
-</footer>
-<!-- Embedded Representative Parcel Dataset, Auto Bengali Voice Guide & Search Logic -->
-<script>
-// ==========================================
-// 1. AUTOMATIC BENGALI VOICE NARRATION ENGINE
-// ==========================================
-const fullSiteNarrationScript = [
-"দৈনিক জনতার রাষ্ট্রবার্তা অফিশিয়াল পার্সেল এবং প্রতিনিধি ব্যবস্থাপনা পোর্টালে আপনাকে স্বাগতম।",
-"আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত। নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।",
-"সম্মানিত প্রিয় প্রতিনিধি ও সদস্য, আপনার মূল্যবান পার্সেলটি ইতোমধ্যে আপনার ঠিকানায় পাঠানো হয়েছে। অনুগ্রহ করে কুরিয়ার ডেলিভারি ম্যানের কাছ থেকে আপনার গুরুত্বপূর্ণ পার্সেলটি ব্যক্তিগতভাবে গ্রহণ করুন।",
-"ওয়েবসাইটের উপরের সার্চ বক্সে আপনার নিবন্ধিত এগারো ডিজিটের মোবাইল নম্বর লিখে আপনার পার্সেলের বর্তমান অবস্থা ও ঠিকানা দেখে নিন।",
-"পার্সেলটি হাতে পাওয়ার পরে সংবাদ আপলোড থেকে শুরু করে ফটোকার্ড তৈরি, কিউআর ভেরিফাইড প্রেস আইডি কার্ড, এআই নিউজরুম এবং প্রশাসনিক থেকে শুরু করে প্রতিটি বিষয় আপনাকে ধাপে ধাপে বুঝিয়ে দেওয়া হবে। তাই দয়া করে দ্রুত আপনার পার্সেলটি গ্রহণ করবেন।"
-];
-let isSpeaking = false;
-let currentSentenceIndex = 0;
-let userStoppedManually = false;
-function getBestBengaliVoice() {
-const voices = window.speechSynthesis.getVoices();
-if (!voices || voices.length === 0) return null;
-// Prefer Google Bangla or Microsoft Bangla female/natural voices
-return voices.find(v => v.lang === 'bn-BD' && v.name.toLowerCase().includes('google')) ||
-voices.find(v => v.lang === 'bn-IN' && v.name.toLowerCase().includes('google')) ||
-voices.find(v => v.lang.startsWith('bn')) ||
-null;
-}
-function updateVoiceUI(active, currentText = "") {
-const waveIndicator = document.getElementById('waveIndicator');
-const voiceBtnText = document.getElementById('voiceBtnText');
-const voiceLiveText = document.getElementById('voiceLiveText');
-if (active) {
-waveIndicator.classList.remove('paused-wave');
-voiceBtnText.textContent = "ভয়েস চলছে...";
-if (currentText) voiceLiveText.textContent = currentText;
-} else {
-waveIndicator.classList.add('paused-wave');
-voiceBtnText.textContent = "ভয়েস শুনুন";
-}
-}
-function speakSentenceList(sentences, index = 0) {
-if (!('speechSynthesis' in window)) return;
-if (index >= sentences.length) {
-isSpeaking = false;
-updateVoiceUI(false);
-document.getElementById('voiceLiveText').textContent = "সকল নির্দেশনা শোনানো সম্পন্ন হয়েছে। পুনরায় শুনতে 'আবার শুনুন' বাটনে ক্লিক করুন।";
-return;
-}
-window.speechSynthesis.cancel();
-const utterance = new SpeechSynthesisUtterance(sentences[index]);
-const bnVoice = getBestBengaliVoice();
-if (bnVoice) {
-utterance.voice = bnVoice;
-}
-utterance.lang = 'bn-BD';
-utterance.rate = 0.96;  // Clear, pleasant, natural pacing
-utterance.pitch = 1.05; // Warm, clear tone
-utterance.onstart = () => {
-isSpeaking = true;
-currentSentenceIndex = index;
-updateVoiceUI(true, sentences[index]);
-};
-utterance.onend = () => {
-if (!userStoppedManually && isSpeaking) {
-speakSentenceList(sentences, index + 1);
-}
-};
-utterance.onerror = () => {
-isSpeaking = false;
-updateVoiceUI(false);
-};
-window.speechSynthesis.speak(utterance);
-}
-function startSiteVoiceNarration() {
-userStoppedManually = false;
-speakSentenceList(fullSiteNarrationScript, 0);
-}
-function stopVoiceNarration() {
-userStoppedManually = true;
-isSpeaking = false;
-if ('speechSynthesis' in window) {
-window.speechSynthesis.cancel();
-}
-updateVoiceUI(false);
-document.getElementById('voiceLiveText').textContent = "ভয়েস গাইড বন্ধ করা হয়েছে। পুনরায় শুনতে 'ভয়েস শুনুন' বাটনে ক্লিক করুন।";
-}
-function restartVoiceNarration() {
-userStoppedManually = false;
-speakSentenceList(fullSiteNarrationScript, 0);
-}
-function toggleVoiceNarration() {
-if (isSpeaking) {
-stopVoiceNarration();
-} else {
-startSiteVoiceNarration();
-}
-}
-// Trigger auto-narration on load and on first user interaction (bypasses strict browser autoplay locks)
-window.addEventListener('load', () => {
-if ('speechSynthesis' in window) {
-window.speechSynthesis.getVoices();
-setTimeout(() => {
-if (!userStoppedManually && !isSpeaking) {
-startSiteVoiceNarration();
-}
-}, 600);
-}
-});
-if ('speechSynthesis' in window) {
-window.speechSynthesis.onvoiceschanged = () => {
-if (!userStoppedManually && !isSpeaking) {
-startSiteVoiceNarration();
-}
-};
-}
-// Fallback trigger on first tap/click/scroll if browser blocked initial load speech
-['click', 'touchstart', 'keydown'].forEach(evt => {
-window.addEventListener(evt, function unlockSpeechOnce() {
-if (!userStoppedManually && !isSpeaking && currentSentenceIndex === 0) {
-startSiteVoiceNarration();
-}
-window.removeEventListener(evt, unlockSpeechOnce);
-}, { once: true });
-});
-// ==========================================
-// 2. COMPLETE REPRESENTATIVE PARCEL DATASET
-// ==========================================
-const rawParcelData = [
-{ name: "AZIZUR RAHMAN", phone: "01889900018", address: "Shantirhat, Fatikchhari Uttar, Fatikchhari, Chattogram", status: "Pending", cod: "770" },
-{ name: "MD MEHDI HASSAN FORHAD", phone: "01332718231", address: "Jibonpur, Haripur, Thakurgaon", status: "Pending", cod: "770" },
-{ name: "MD NADIM MAHMUD", phone: "01328133713", address: "Birampur, Hakimpur, Dinajpur", status: "Pending", cod: "770" },
-{ name: "SUZON AHMED", phone: "01964897452", address: "Madarganj, Jamalpur", status: "Pending", cod: "770" },
-{ name: "M.MAMUNUR RASHID", phone: "01878105354", address: "Jaldi, Mia Bazar, Banshkhali, Chattogram", status: "Pending", cod: "770" },
-{ name: "MD YEASIN ALI KHAN", phone: "01774227004", address: "Dowarabazar, Sunamganj", status: "Pending", cod: "770" },
-{ name: "MD.SAIFUL ISLAM RANA", phone: "01727533085", address: "Kathalia Jorapol Bazar 4no Ward, Kathalia, Jhalokathi", status: "Pending", cod: "770" },
-{ name: "SUHAG MIA", phone: "01701300555", address: "Sundarban Courier Service, Netrokona Sadar, Netrokona", status: "Pending", cod: "770" },
-{ name: "ABU TALEB", phone: "01317404982", address: "Joldhaka, Nilfamary", status: "Pending", cod: "770" },
-{ name: "FORHAD KHAN", phone: "01957658546", address: "Narayanganj Police Line, Narayanganj", status: "Pending", cod: "770" },
-{ name: "MD AOWLAD SHAK", phone: "01306274378", address: "Nashullya Government Primary School, Haluaghat, Mymensingh", status: "Pending", cod: "770" },
-{ name: "ABU RAIHAN", phone: "01620907482", address: "4/A/1 Mayakanon Jame Masjid, Basabo, Sabujbag, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD SUJON ISLAM SAJED", phone: "01873837572", address: "Sector 4, Road 10, Uttara, Dhaka", status: "Pending", cod: "770" },
-{ name: "HABIBUR SHAIKH", phone: "01724969623", address: "Rampura Ulon Bazar, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD LIPU HOSSAIN", phone: "01340211782", address: "Patgram, Lalmonirhat", status: "Pending", cod: "770" },
-{ name: "SHOPEN KAN", phone: "01718774039", address: "Brahmanbaria Sadar, Brahmanbaria", status: "Pending", cod: "770" },
-{ name: "MD.ZAHIDUL ISLAM (ZAHID)", phone: "01785352558", address: "Kalai, Joypurhat", status: "Pending", cod: "770" },
-{ name: "ISMAIL HOSSEN", phone: "01795098431", address: "Kakrail Mor, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD SAHARAJ HUSAN", phone: "01867558868", address: "Char Elahi, Company Guns, Noakhali", status: "Pending", cod: "770" },
-{ name: "NOYON MOROL", phone: "01911111184", address: "Steadfast, Fakirhat, Bagerhat", status: "Pending", cod: "770" },
-{ name: "ASADUZZAMAN", phone: "01778857514", address: "Tetulia, Panchagarh", status: "Pending", cod: "770" },
-{ name: "SHIHABULLAH MARUF", phone: "01733368304", address: "Bogura Sadar 3 Matha, Bogura Sadar, Bogura", status: "Pending", cod: "770" },
-{ name: "ENAMUL HAQUE NOMAN", phone: "01861552223", address: "Chowddogram Bazar, Sundarban Courier Service, Notun Rasta, Chowddogram, Cumilla", status: "Pending", cod: "770" },
-{ name: "HASIBUR RAHMAN HASIB", phone: "01823833791", address: "Chokoria, Cox's Bazar", status: "Pending", cod: "770" },
-{ name: "মোঃ রাকিব হোসেন", phone: "01356444809", address: "Pirgacha Upazila, Rangpur", status: "Pending", cod: "770" },
-{ name: "MD. BADRUJJAMAN BIPLOB", phone: "01571241303", address: "Sundarban, Fulbari, Lalmonirhat", status: "Pending", cod: "770" },
-{ name: "MD SHAHA RIGAN", phone: "01306471417", address: "38 No Ward, South Halishahar, Cement Hostel, Bandar Chattogram, Chattogram", status: "Pending", cod: "770" },
-{ name: "M, M SOHEL AHSAN", phone: "01756209650", address: "Alamdanga, Chuadanga", status: "Pending", cod: "770" },
-{ name: "MOHAMMAD RABBANI ISLAM", phone: "01633076043", address: "Domar, Nilphamari", status: "Pending", cod: "770" },
-{ name: "SAYED AHMED ZUBAYER", phone: "01936697930", address: "Bagan Para, Chuadanga Sadar, Chuadanga", status: "Pending", cod: "770" },
-{ name: "MD KAMRUL HASAN NURUL MOLLA", phone: "01319135575", address: "Vhobanigong, Baghmara, Rajshahi", status: "Pending", cod: "770" },
-{ name: "MD ALI HOSSAIN", phone: "01719935601", address: "BBA SS Road, Sadar, Bhola", status: "Pending", cod: "770" },
-{ name: "SHAHABUL KORIM", phone: "01714917667", address: "Satgaon Notun Bazar, Fatepur, Bishwambharpur, Sunamganj", status: "Pending", cod: "770" },
-{ name: "SREE RAMKRESHNO", phone: "01718788208", address: "Nageshwari, Kurigram", status: "Pending", cod: "770" },
-{ name: "MD DULAL HOSSAIN", phone: "01750349049", address: "Badam Bari, New Technic School and College, Baliadangi, Thakurgoan", status: "Pending", cod: "770" },
-{ name: "MD MASUDUR RAHMAN", phone: "01911232271", address: "Bangdanga Bazar, Bagharpara, Jessore", status: "Pending", cod: "770" },
-{ name: "JAWAN UDDIN", phone: "01782272977", address: "Pathao Courier, Eidgah, Cox's Bazar", status: "Pending", cod: "770" },
-{ name: "M M BAKIBILLAH", phone: "01753834316", address: "Mathbaria, Sapleja, Pirojpur", status: "Pending", cod: "770" },
-{ name: "MD ROMON MIA", phone: "01773002319", address: "Bancharampur, Brahmanbaria", status: "Pending", cod: "770" },
-{ name: "MONIR AHMED", phone: "01781362140", address: "Chunarughat Uttar Bazar, Chunarughat, Habiganj", status: "Pending", cod: "770" },
-{ name: "DIPU", phone: "01340945374", address: "Gorai South Textile Gate, Mirzapur, Ulipur, Kurigram", status: "Pending", cod: "770" },
-{ name: "MD KHADEMUL ISLAM", phone: "01811549190", address: "Baliadangi, Thakurgaon", status: "Pending", cod: "770" },
-{ name: "MD JILHOZ KHAN", phone: "01935263167", address: "Sundarban, Kushtia Sadar, Kushtia", status: "Pending", cod: "770" },
-{ name: "JABED AHMED RIPON", phone: "01819834522", address: "Nowa Goan 1 Nong Word, Srimangol, Moulvibazar", status: "Pending", cod: "770" },
-{ name: "SAIFUL ISLAM SAIF", phone: "01783078000", address: "Ibrahimpur, Nabinagar, Brahmanbaria", status: "Pending", cod: "770" },
-{ name: "M AIYUB MAHMUD SIMANTO", phone: "01712472597", address: "Gram Shripur, Post Office Borochawna, Sakhipur, Tangail", status: "Pending", cod: "770" },
-{ name: "MD ZIHAD BISWAS", phone: "01967628177", address: "Rajapur Bazar, Mohammadpur, Magura", status: "Pending", cod: "770" },
-{ name: "RISUL ISLAM JONY", phone: "01740997137", address: "Borhanuddin Bazar, Borhanuddin, Bhola", status: "Pending", cod: "770" },
-{ name: "MD.MANIRUL ISLAM", phone: "01730953715", address: "Speed Fast Courier Service, Meherpur 7100", status: "Pending", cod: "770" },
-{ name: "SK MUSTAKIM ISLAM", phone: "01617628862", address: "Nebakhali, Jagannathpur, Satkhira Sadar, Satkhira", status: "Pending", cod: "770" },
-{ name: "MD BIJOY", phone: "01916161962", address: "Kajirhat Bazar, Union Samne, Jajira, Shariatpur", status: "Pending", cod: "770" },
-{ name: "MD. MONJUR RAHMAN", phone: "01711293888", address: "Poba, Rajshahi", status: "Pending", cod: "770" },
-{ name: "MD MUSFEKUR RAHOMAN", phone: "01816134098", address: "Pashchim Kajipara, Ghoraghat Paurashava, Ghoraghat, Dinajpur", status: "Pending", cod: "770" },
-{ name: "JAMAL UDDIN", phone: "01835413786", address: "Hajirhat-3731, Komolnagar, Laxmipur", status: "Pending", cod: "770" },
-{ name: "POBITRO KUMAR BARMON", phone: "01621634599", address: "Pirgachha, Rangpur", status: "Pending", cod: "770" },
-{ name: "ABDULLAH AL MAHMUD ARMAN", phone: "01840006387", address: "Kutubjum, Noya Para, Moheshkhali, Cox's Bazar", status: "Pending", cod: "770" },
-{ name: "SUMON CHANDRA DEY", phone: "01540317457", address: "Dhaka Shaymoli, Sheer Bangla Krishi University, Borhunuddin, Bhola", status: "Pending", cod: "770" },
-{ name: "মোঃ জামিরুল ইসলাম", phone: "01411129209", address: "Sardarpara, Panchbibi, Joypurhat", status: "Pending", cod: "770" },
-{ name: "DALWER HOSSEN", phone: "01796984470", address: "Paikgacha, Kopilmuni, Sundarban Courier Service", status: "Pending", cod: "770" },
-{ name: "MD NABIUR RAHMAN DEWAN", phone: "01713625357", address: "Bhulta, Gausiya Market, Rupganj, Narayanganj", status: "Pending", cod: "770" },
-{ name: "DEWAN MANIK", phone: "01795661248", address: "Vulta, Gausia, Rupganj, Narayanganj", status: "Pending", cod: "770" },
-{ name: "MD SHAMIM GAZI", phone: "01777365969", address: "Goalandamor, Ahladipur, Rajbari Sadar, Rajbari", status: "Pending", cod: "770" },
-{ name: "IFAT MOHAMAD JIHAN", phone: "01772694049", address: "Tamij Market, Lakshmipur, Kamalnagar", status: "Pending", cod: "770" },
-{ name: "JAHURUL ISLAM", phone: "01891862827", address: "Madhupur Upazila, Tangail", status: "Pending", cod: "770" },
-{ name: "MD KABIR HOSSAIN", phone: "01928576838", address: "Ashuli Bazar, Saver, Dhaka", status: "Pending", cod: "770" },
-{ name: "SAHADAT HOSSAIN", phone: "01403160356", address: "Faridganj, Chandpur", status: "Pending", cod: "770" },
-{ name: "MD MOZIBOR RAHMAN", phone: "01725104129", address: "Faridpur, Pabna", status: "Pending", cod: "770" },
-{ name: "MD MOMTAZUR RAHMAN", phone: "01931421709", address: "Datbhanga, Roumari, Kurigram", status: "Pending", cod: "770" },
-{ name: "HAZRAT ALI", phone: "01717217210", address: "Sundarban Express Transportation System Ltd, Lalmonirhat", status: "Pending", cod: "770" },
-{ name: "MD ASHARAFUL ISLAM ASAD MONDAL", phone: "01711651209", address: "Sundarban Courier Service, Jhenaidah Sadar, Jhenaidah", status: "Pending", cod: "770" },
-{ name: "FOKIR MD HASAN", phone: "01613274702", address: "Shibnagar, Gobindaganj, Chatak, Sunamganj", status: "Pending", cod: "770" },
-{ name: "MD SHOHIDUL ISLAM", phone: "01407318932", address: "Sherpur Sadar, Sherpur", status: "Pending", cod: "770" },
-{ name: "MD ARIFUL ISLAM SUJON", phone: "01725028289", address: "Sundor Bon, Aditmari, Lalmonirhat", status: "Pending", cod: "770" },
-{ name: "OMUR FARUK (SUMON)", phone: "01835622394", address: "Chikonchara Bazar, Bagan Bazar Union, Bhujpur Thana, Fatickchari Uttor, Chattogram", status: "Pending", cod: "770" },
-{ name: "TAUFIQ ELAHI", phone: "01762301387", address: "Majhira, B Block, Shajahanpur, Bogura", status: "Pending", cod: "770" },
-{ name: "SHERAZUL ISLAM", phone: "01309910684", address: "Joldhaka, Nilphamari", status: "Pending", cod: "770" },
-{ name: "MD.ARSHADUL HAQUE", phone: "01717473960", address: "Jamtola, Pirganj, Rangpur", status: "Pending", cod: "770" },
-{ name: "MD.JAHURUL ISLAM LITON", phone: "01718534973", address: "Char Bhurungamari, Natun Hat, Bhurungamari, Kurigram", status: "Pending", cod: "770" },
-{ name: "MD ABUL HASAN SHEKH", phone: "01915092124", address: "Sir Salimullah Medical College, Mitford, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD.KABIR CHOWDHURY", phone: "01727800786", address: "Ghatura Molla Bari, Milon Bazar, near mosque, Brahmanbaria Sadar, Brahmanbaria", status: "Pending", cod: "770" },
-{ name: "AHMED RAZA", phone: "01889929492", address: "Chattogram Anowara, Chaturi Choumuhoni Bazar, Kafco Center, Post Office: Mahal Khan Bazar, Karnaphuli, Uttar Bandar, 2no Ward, 1no Boirag Union Parishad", status: "Pending", cod: "770" },
-{ name: "SHAHIDUL ISLAM SOBUJ", phone: "01704066796", address: "Sundarban Courier, T&T Mor, Jajira, Shariatpur", status: "Pending", cod: "770" },
-{ name: "MD JAHIRUL ISLAM", phone: "01820366269", address: "Rangamati Sadur, Rangamati", status: "Pending", cod: "770" },
-{ name: "RASEL ISLAM", phone: "01791821159", address: "Jaldhaka, Nilphamari", status: "Pending", cod: "770" },
-{ name: "HELAL UDDIN", phone: "01811885885", address: "Sundarban Courier Service, Cox's Bazar", status: "Pending", cod: "770" },
-{ name: "AMZAD HOSSIN", phone: "01752301063", address: "Chirirbandar, Dinajpur", status: "Pending", cod: "770" },
-{ name: "MD. HAFIZUR ROHMAN", phone: "01832551872", address: "Chayani, Begumganj, Noakhali", status: "Pending", cod: "770" },
-{ name: "KAZI ABU BAKKAR SIDDIQUE", phone: "01870764659", address: "3/A, Lake Circus Girls School Road, Kalabagan, Dhanmondi", status: "Pending", cod: "770" },
-{ name: "SHAIKH TANVIR RAHMAN", phone: "01706707041", address: "Palashbari, Gaibandha", status: "Pending", cod: "770" },
-{ name: "MD DELWAR HOSSAIN MILON", phone: "01321667733", address: "47/48 S Haque Chamber, Majhir Ghat, Sadarghat, Chattogram 4100", status: "Pending", cod: "770" },
-{ name: "M.M FARUKUL ISLAM FARUK", phone: "01712881898", address: "Mohonpur, Monirampur, Jashore", status: "Pending", cod: "770" },
-{ name: "MD ABU HOSSAIN", phone: "01717242068", address: "Sundarban Courier Service, Dimla, Nilphamari", status: "Pending", cod: "770" },
-{ name: "MOHAMMAD HANIF", phone: "01890153347", address: "Bismillah House, Salauddin, Feni", status: "Pending", cod: "770" },
-{ name: "MD ZAMAL UDDIN", phone: "01819368836", address: "Senerhat Bazar, Lohagara, Chittagong", status: "Pending", cod: "770" },
-{ name: "MD HAFIZUR RAHMAN", phone: "01731477007", address: "Shyamnagar, Satkhira", status: "Pending", cod: "770" },
-{ name: "মো.হৃদয় হাসান", phone: "01792998126", address: "Kichok Bus Stand, Shibganj, Bogura", status: "Pending", cod: "770" },
-{ name: "RIDOY KUMAR", phone: "01602906067", address: "Mokamtola, Bogura", status: "Pending", cod: "770" },
-{ name: "SAMIL KHAN", phone: "01911749493", address: "Boalia, Rajshahi", status: "Pending", cod: "770" },
-{ name: "MD ALAMIN", phone: "01799773779", address: "Taltoli, Borguna", status: "Pending", cod: "770" },
-{ name: "MD RAFIQUL ISLAM", phone: "01967104552", address: "Achiar Bazar, Fulbari, Kurigram", status: "Pending", cod: "770" },
-{ name: "MD. SAIMUN", phone: "01713176361", address: "Shahjadpur, Dhaka", status: "Pending", cod: "770" },
-{ name: "EMRANUL HASAN", phone: "01568211765", address: "Pagla Bazar, Shantiganj, Sunamganj", status: "Pending", cod: "770" },
-{ name: "RAKHESH CHANDRA DAS", phone: "01740958388", address: "Sundarban Courier Service, Madhabpur, Habiganj", status: "Pending", cod: "770" },
-{ name: "সৈয়দ মোহাম্মদ মিজান", phone: "01837241978", address: "Raikhali Bazar, Raikhali, Kaptai, Rangamati", status: "Pending", cod: "770" },
-{ name: "MD ARAFAT", phone: "01571177366", address: "SA Poribohon, Uttara Dhaka, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD AL AMIN", phone: "01714589679", address: "Savar, Ashulia, Dhaka", status: "Pending", cod: "770" },
-{ name: "MOHAMMAD ANOWAR HOSSEN", phone: "01946602253", address: "Sitakunda Sundarban Courier, Sitakunda, Chattogram", status: "Pending", cod: "770" },
-{ name: "ABUL BASHAR", phone: "01979588748", address: "Daulatpur, Kusthia", status: "Pending", cod: "770" },
-{ name: "MD NAHID HASAN", phone: "01738197277", address: "Sofipur, Kaliakoir, Gazipur", status: "Pending", cod: "770" },
-{ name: "RUPAM TANCHANGYA", phone: "01924171824", address: "Rangamati Sadar, Rangamati", status: "Pending", cod: "770" },
-{ name: "MOHAMMOD ROMJAN AHMED", phone: "01920880765", address: "Dhobaura, Mymensingh", status: "Pending", cod: "770" },
-{ name: "MD:YEAMIN HOSSAIN", phone: "01868118232", address: "Rajshahi University Get, Panchbibi, Joypurhat", status: "Pending", cod: "770" },
-{ name: "MOSHI UD DOULA RUBEL", phone: "01814948062", address: "Sundarban Courier, Chhagalnaiya, Feni", status: "Pending", cod: "770" },
-{ name: "MD KAMRUZZAMAN", phone: "01613486678", address: "Sokti Faundasiion, Debidwar, Cumilla", status: "Pending", cod: "770" },
-{ name: "নাজমুল এইচ খান", phone: "01713802386", address: "P-20, Almadina Bakery, Dakkhin Badda, Badda, Dhaka-1212", status: "Pending", cod: "770" },
-{ name: "KHAIRUL KHANDAKER", phone: "01748373238", address: "Bhuapur, Tangail", status: "Pending", cod: "770" },
-{ name: "MD SADEK HOSSAIN", phone: "01734117978", address: "Keshabpur, Jessore", status: "Pending", cod: "770" },
-{ name: "S M NAYIM HASAN TITO", phone: "01944410501", address: "Lohagora, Narail", status: "Pending", cod: "770" },
-{ name: "MD.ATIQUR RAHMAN", phone: "01878929681", address: "Sreebordi, Sherpur (শেরপুর জেলা, শ্রীবরদী থানা)", status: "Pending", cod: "770" },
-{ name: "RAKIBUL HASAN", phone: "01865906322", address: "F-41, Mainroad, Eastern Housing, Mirpur, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD NAJIBUL RAHMAN NASIM", phone: "01828291316", address: "Lalpur, Natore", status: "Pending", cod: "770" },
-{ name: "ABDUL AHAD", phone: "01735018149", address: "Shibu Market, Fatulla, Narayanganj", status: "Pending", cod: "770" },
-{ name: "JOBAYER AL MASHRUK", phone: "01711021244", address: "State Fast Courier Service, Bhola Sadar, Bhola", status: "Pending", cod: "770" },
-{ name: "RIPON BISWAS", phone: "01775200280", address: "Tungipara, Gopalganj", status: "Pending", cod: "770" },
-{ name: "FORID SHEIKH", phone: "01310214602", address: "Borokashor, Valuka, Mymensingh", status: "Pending", cod: "770" },
-{ name: "MD AHSANUZZAMAN", phone: "01719488492", address: "Sundarbon, Dinajpur", status: "Pending", cod: "770" },
-{ name: "MD SAIFUL ISLAM", phone: "01606835634", address: "Napit Khali, Borguna", status: "Pending", cod: "770" },
-{ name: "MD HRIDOY HOSHEN", phone: "01700945463", address: "Dewanganj, Jamalpur", status: "Pending", cod: "770" },
-{ name: "MAMUN KISAR", phone: "01757266852", address: "Yatahara Bazar, College er Pashe, Gomostapur, Chapainawabganj", status: "Pending", cod: "770" },
-{ name: "ABDULLAH AL FAHAD", phone: "01613051796", address: "Sundarban Courier Service, Sarail, Brahmanbaria", status: "Pending", cod: "770" },
-{ name: "MD JAVED IQBAL", phone: "01711925351", address: "Rajshahi Sadar, Rajshahi", status: "Pending", cod: "770" },
-{ name: "MD NAZMUL ISLAM", phone: "01328624099", address: "Fulbari, Kurigram", status: "Pending", cod: "770" },
-{ name: "MD SAZZAD HOSSEN RIDOY", phone: "01996281255", address: "Dakbagla, Badpukuria, Jhenaidah Sadar, Jhenaidah", status: "Pending", cod: "770" },
-{ name: "SHORIFUL ISLAM SHAWON", phone: "01307216624", address: "Gazipur Sadar", status: "Pending", cod: "770" },
-{ name: "MD. EAKUB ALI", phone: "01405940510", address: "Durgapur, Rajshahi", status: "Pending", cod: "770" },
-{ name: "MD. RUHUL AMIN", phone: "01773894279", address: "Nilphamari Sadar, Nilphamari", status: "Pending", cod: "770" },
-{ name: "MD. NOYON SIKDER", phone: "01612423232", address: "Block-F, Road-8, Banassre, Dhaka", status: "Pending", cod: "770" },
-{ name: "SARUARE ALAM", phone: "01772527408", address: "Cox's Bazar Sadar, Cox's Bazar", status: "Pending", cod: "770" },
-{ name: "MD.MAHABUBUR RAHMAN", phone: "01785545719", address: "Jatiyo Sangbadik Songstha, Jhalokathi", status: "Pending", cod: "770" },
-{ name: "M SALMAN JAMODDAR", phone: "01931652276", address: "Messrs Salman Enterprise, Bitghar Union Parishad Road, Nabinagar, Brahmanbaria", status: "Pending", cod: "770" },
-{ name: "ARUP CHANDRA DEVNATH", phone: "01812625938", address: "Nalitabari Pourashava, Meyorjil, Nalitabari, Sherpur", status: "Pending", cod: "770" },
-{ name: "RAHI ISLAM", phone: "01799298682", address: "Nadia Fashion Shose, M Saifur Rahman Road, Moulvibazar Sadar, Moulvibazar", status: "Pending", cod: "770" },
-{ name: "MD ABU NAYEEM MAMUN", phone: "01886633103", address: "Lalkhan Bazar, Pahani Pitstop, Chattogram", status: "Pending", cod: "770" },
-{ name: "MD JASIM UDDIN", phone: "01716063591", address: "Gabtola, Amragachia, Mothbaria", status: "Pending", cod: "770" },
-{ name: "K M MASUD RANA", phone: "01511821486", address: "Sirajganj Press Club, Sirajganj Sadar, Sirajganj", status: "Pending", cod: "770" },
-{ name: "MD MARUF HOSSEN", phone: "01888758966", address: "Sannashi, Morrelganj, Bagerhut", status: "Pending", cod: "770" },
-{ name: "MD RASHED AHMED", phone: "01721485060", address: "Rajnagar, Moulvibazar", status: "Pending", cod: "770" },
-{ name: "MD ARIF", phone: "01712064668", address: "Sundarban Courier, Meherpur", status: "Pending", cod: "770" },
-{ name: "NURUZZAMAN SHAKIB", phone: "01911681205", address: "Konakhola, Keraniganj, Dhaka", status: "Pending", cod: "770" },
-{ name: "MUHAMMAD WAHIDUZZAMAN", phone: "01713531541", address: "Ananda Bazar, Post Podmodi, Baliakandi, Rajbari", status: "Pending", cod: "770" },
-{ name: "MD. SIHAB HOSSEN", phone: "01345935116", address: "Monpura, Bhola", status: "Pending", cod: "770" },
-{ name: "PRITOM DUTTA", phone: "01566057472", address: "Bandarban Sadar, Bandarban", status: "Pending", cod: "770" },
-{ name: "Q. S. ISLAM MUKTO", phone: "01711143793", address: "Sundarbon Courier, Khulna Sadar, Khulna", status: "Pending", cod: "770" },
-{ name: "NASIF BIN AZIZ", phone: "01879671092", address: "Company Gonj Upazila, Bosurhat, Sondorbon, Noakhali", status: "Pending", cod: "770" },
-{ name: "NURISLAM BISWAS", phone: "01732574886", address: "Barshapara, Kotalipara, Gopalgonj", status: "Pending", cod: "770" },
-{ name: "MD.AMRUL ISLAM", phone: "01757979904", address: "Pathao Courier Service, Monohardi, Narsingdi", status: "Pending", cod: "770" },
-{ name: "MD. HAFIZUR RAHMAN", phone: "01930181916", address: "Rayenda Bazar, Sharankhola, Bagerhat", status: "Pending", cod: "770" },
-{ name: "SHAMIM AHSAN", phone: "01308283166", address: "Mathbaria, Pirojpur Bus Stand, Sundarban Courier Service", status: "Pending", cod: "770" },
-{ name: "DIL MOHAMMAD RUHAN", phone: "01888644135", address: "Teknaf, Cox's Bazar", status: "Pending", cod: "770" },
-{ name: "MD UZZAL HOSSEN", phone: "01777120816", address: "Sundarban Courier, Baraigram, Natore", status: "Pending", cod: "770" },
-{ name: "MD: ABU SUFIAN", phone: "01872559678", address: "Jalalpur, Hasampur, Dakshin Surma, Sylhet", status: "Pending", cod: "770" },
-{ name: "MD.MONZURUL HASAN TALUKDER", phone: "01350146114", address: "Pangsha, Rajbari", status: "Pending", cod: "770" },
-{ name: "HABIBUR BOKSHI", phone: "01344171287", address: "State First Courier Service, Badarganj, Rangpur", status: "Pending", cod: "770" },
-{ name: "MOHAMMAD NASIR", phone: "01316304381", address: "Choufaldandi Union, Cox's Bazar Sadar, Cox's Bazar", status: "Pending", cod: "770" },
-{ name: "মোঃ এরশাদ মিয়া", phone: "01625807092", address: "Jamgora, Choytola, Ashulia, Savar, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD. RAJON AHMED", phone: "01783903129", address: "Gowala Bazar, Osmani Nagar, Sylhet", status: "Pending", cod: "770" },
-{ name: "MD SAKIB", phone: "01930217166", address: "Mirpur 10, Bebarashi Polli, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD.MEHERAZ HOSSAIN", phone: "01859666468", address: "Dotterhat, Noakhali Sadar, Noakhali", status: "Pending", cod: "770" },
-{ name: "MD MOZAMMEL HOSSAIN", phone: "01610186984", address: "Palli Bidyut, Nobinagar, Savar, Dhaka", status: "Pending", cod: "770" },
-{ name: "KAMRUL HASAN JULHAS", phone: "01950204624", address: "Hoq Super Market, Pur Jindabazar, Sylhet Sadar, Sylhet", status: "Pending", cod: "770" },
-{ name: "MD JALAL HOSSIAN", phone: "01843048283", address: "Bangalpada, Satihat, Manda, Naogaon", status: "Pending", cod: "770" },
-{ name: "ARIFUL ISLAM", phone: "01716524060", address: "Rajbari Sadar, Rajbari", status: "Pending", cod: "770" },
-{ name: "MUHAMMAD MADUDUR RAHMAN", phone: "01761657001", address: "Ghatail Thana Para, Ghatail, Tangail", status: "Pending", cod: "770" },
-{ name: "TANJIR HUSSAN RABIN", phone: "01342558535", address: "Foridpur, Lalabazar, South Surma, Sylhet", status: "Pending", cod: "770" },
-{ name: "FAHIM UDDIN", phone: "01866722003", address: "Panchhari, Khagrachari", status: "Pending", cod: "770" },
-{ name: "SAYED MOHAMMAD WALIULLA", phone: "01315988022", address: "Majbari, Kalukhali, Rajbari", status: "Pending", cod: "770" },
-{ name: "MOHAMMAD MAMUN UDDIN", phone: "01822223004", address: "Ochkhali Bazar, Hatiya, Noakhali", status: "Pending", cod: "770" },
-{ name: "DEWAN MASUKUR RAHMAN", phone: "01716562500", address: "Nazifa Enterprise, Habiganj Road, Sreemangal, Moulvibazar", status: "Pending", cod: "770" },
-{ name: "MD BADRUL ISLAM", phone: "01740901188", address: "House No-299, Sher E Bangla Road, First Lane, Galachipa, Patuakhali", status: "Pending", cod: "770" },
-{ name: "MD SIRAGUL ISLAM", phone: "01714614284", address: "Kapasia, Gazipur", status: "Pending", cod: "770" },
-{ name: "REJAUL KORIM", phone: "01717611792", address: "Ulipur, Kurigram", status: "Pending", cod: "770" },
-{ name: "MD.FORHAD HOSSEN", phone: "01750354908", address: "Ulail, Savar, Dhaka", status: "Pending", cod: "770" },
-{ name: "QUAZI REZWAN HOSSAIN SUN", phone: "01718835542", address: "Natore Sadar, Natore", status: "Pending", cod: "770" },
-{ name: "MD REJAUL KORIM", phone: "01717187971", address: "Patharia Bazar, Shantiganj, Sunamganj", status: "Pending", cod: "770" },
-{ name: "MD JAMAL AHEAD", phone: "01871782731", address: "Bagicha Bazar, Bishwanath, Sylhet", status: "Pending", cod: "770" },
-{ name: "MD.OMOR ALI MOLLAH", phone: "01729837893", address: "Sundarban Courier, Baroshir Road, Kaligonj, Gazipur", status: "Pending", cod: "770" },
-{ name: "MD SHAKIB MAHAMUD", phone: "01762506476", address: "Rajbari Sadar, Rajbari", status: "Pending", cod: "770" },
-{ name: "MD ATIKUL ISLAM", phone: "01759115352", address: "Hajiganj Upazila Quarter, Chandpur", status: "Pending", cod: "770" },
-{ name: "MD NAHIDUR RAHMAN SHAMIM", phone: "01885787907", address: "Manikganj Sadar, Manikganj", status: "Pending", cod: "770" },
-{ name: "MD. RABBI HASAN", phone: "01625511276", address: "Thanapara, Chilmari, Kurigram", status: "Pending", cod: "770" },
-{ name: "MD ASRAFUL ALAM (ISMAIL ASRAF)", phone: "01687919484", address: "Mishonmor, Madinapara, Lalmonirhat Sadar, Lalmonirhat", status: "Pending", cod: "770" },
-{ name: "SOPON CHANDRA ACHARJAY", phone: "01754284732", address: "North Badda, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD RABBI RAHMAN", phone: "01614653831", address: "Sundarban Courier Service, Nilphamari Chourangi Mor, Nilphamari Sadar, Nilphamari", status: "Pending", cod: "770" },
-{ name: "FARUQUE HOSSAIN", phone: "01700744189", address: "168 East Rajabazar, Farmgate, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD RABIUL", phone: "01743144867", address: "Rampura, Dhaka", status: "Pending", cod: "770" },
-{ name: "APARAJIT BISWAS APU", phone: "01767900921", address: "Sundarban Currier, Madhabpur, Habiganj", status: "Pending", cod: "770" },
-{ name: "SHAH MD ALI HASAN", phone: "01310273738", address: "Nakla, Sherpur", status: "Pending", cod: "770" },
-{ name: "H S M SHAHEEN SARWOR", phone: "01716422226", address: "Lakecity Concord, Khilkhat, Dhaka", status: "Pending", cod: "770" },
-{ name: "RAHAT MAMUN", phone: "01818439914", address: "Sundarban Courier Service, Sonargoan, Narayanganj", status: "Pending", cod: "770" },
-{ name: "BISHOWONATHBRAMON", phone: "01600306538", address: "Uttar, Thakurgaon, Thakurgaon", status: "Pending", cod: "770" },
-{ name: "MD SAYAD MIA", phone: "01820260912", address: "CIPEZ Sundarban, Chattogram", status: "Pending", cod: "770" },
-{ name: "MD ALIMUN", phone: "01748486630", address: "Kendua, Netrokona", status: "Pending", cod: "770" },
-{ name: "MD MAHEDI HASSAN", phone: "01725378462", address: "Hazirhat, Monpura, Bhola", status: "Pending", cod: "770" },
-{ name: "MOSHTAK AHMED SHAMIM", phone: "01712759298", address: "Kathalia, Jhalakathi", status: "Pending", cod: "770" },
-{ name: "MD ABDUS SOBUR", phone: "01719261342", address: "Satkhira Sodor, Satkhira", status: "Pending", cod: "770" },
-{ name: "MOHAMMAD REASAT HOSSAION", phone: "01987989880", address: "Narundi, Jamalpur Sadar, Jamalpur", status: "Pending", cod: "770" },
-{ name: "MD MASHIUR ISLAM", phone: "01774700460", address: "Parbatipur, Dinajpur", status: "Pending", cod: "770" },
-{ name: "MD SHAKUR ISLAM", phone: "01711100611", address: "33 Topkhana Road, Meherba Plaza, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD. MOMINUL ISLAM DIPU", phone: "01793855554", address: "Gaibandha Sadar, Gaibandha", status: "Pending", cod: "770" },
-{ name: "SA SAJON", phone: "01703605660", address: "Rahim Tower, Subhanighat, Sylhet Sadar", status: "Pending", cod: "770" },
-{ name: "MD MONJIDUL ISLAM", phone: "01779882941", address: "Kamrangirchar, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD NUR HOSSEN (RASHED)", phone: "01890080139", address: "Oxygen Bajizid, Chattogram", status: "Pending", cod: "770" },
-{ name: "MD MORSALIN ALI", phone: "01619737292", address: "Sundarban Curious, Hili Sakha, Hakimpur, Dinajpur", status: "Pending", cod: "770" },
-{ name: "MD ZOHIR RAYHAN", phone: "01568483625", address: "Nothullabad, Barishal", status: "Pending", cod: "770" },
-{ name: "AFSAR KHAN", phone: "01815293246", address: "Stead Fast, Chandpur Sadar, Chandpur", status: "Pending", cod: "770" },
-{ name: "MD.RIAZ HOSSEN", phone: "01716568949", address: "Nijampur, Mohipur, Kalapara, Patuakhali", status: "Pending", cod: "770" },
-{ name: "MD MOHIUDDIN", phone: "01712996172", address: "Sunamganj Sadar, Sunamganj", status: "Pending", cod: "770" },
-{ name: "MD SIHAB ISLAM", phone: "01727474492", address: "Dimla, Nilphamari", status: "Pending", cod: "770" },
-{ name: "SAIB MOLLAH", phone: "01790453558", address: "Godaichor Mor, Palli Bidyut Kendra, Madhabdi, Narsingdi", status: "Pending", cod: "770" },
-{ name: "MD SIDDEKUR RAHMAN", phone: "01875252556", address: "Umdar Para, Uttar Airport, Sylhet Sadar, Sylhet", status: "Pending", cod: "770" },
-{ name: "MD. FARUK HOSSAIN", phone: "01712095926", address: "Jilbari, Rajbari, Nesarabad, Pirojpur", status: "Pending", cod: "770" },
-{ name: "আবদুল করিম", phone: "01881499109", address: "Karim, Wireless Colony, Pahartali Degree College er Samne, Khulshi, Chattogram", status: "Pending", cod: "770" },
-{ name: "MD HABIBUR RAHMAN", phone: "01722586635", address: "Ittahata Raster Matha, Gazipur-Tangail Highway, Basan, Gazipur Sadar, Gazipur", status: "Pending", cod: "770" },
-{ name: "MUSTAFIJUR RAHAMAN", phone: "01768749000", address: "Sadar, Mymensingh", status: "Pending", cod: "770" },
-{ name: "KAZI MOYNUL ALAM", phone: "01641503328", address: "Kafela Bus Stand (Tek), Hizla, Barishal", status: "Pending", cod: "770" },
-{ name: "ANAMUL HAQUE", phone: "01922979390", address: "Shalchura, Rangtia, Jhenaigati, Sherpur", status: "Pending", cod: "770" },
-{ name: "NUR HOSSAIN", phone: "01830273356", address: "Parsuram, Feni", status: "Pending", cod: "770" },
-{ name: "MD LIAKAT ALI", phone: "01751465662", address: "Panchagarh Sadar, Panchagarh", status: "Pending", cod: "770" },
-{ name: "MD HARUN UR RASHID", phone: "01851444372", address: "Sundarban, Ukhiya, Coxsbazar", status: "Pending", cod: "770" },
-{ name: "MD JAKIR HOSSAIN", phone: "01737200221", address: "Thakurgaon Sadar, Thakurgaon", status: "Pending", cod: "770" },
-{ name: "RAJIBUL HOSSAIN", phone: "01717916807", address: "Nolta, Kaliganj, Satkhira", status: "Pending", cod: "770" },
-{ name: "SM.ALAMGIR CHAND", phone: "01774299255", address: "Sundarban Courier, Santhia Bazar, Pabna", status: "Pending", cod: "770" },
-{ name: "HIFZUL ISLAM", phone: "01602201843", address: "Moulvibazar Sadar, Sunamganj", status: "Pending", cod: "770" },
-{ name: "MD. ANOWAR HOSSAIN", phone: "01615839590", address: "Tarail Bazar, Tarail, Kishoreganj", status: "Pending", cod: "770" },
-{ name: "ZIAM AHMED", phone: "01790733893", address: "Kurgaon Puraton Para, Nobinogor, Saver, Dhaka", status: "Pending", cod: "770" },
-{ name: "MD. GULAM MOSTAFA", phone: "01557105950", address: "Rangamati Sadar, Rangamati", status: "Pending", cod: "770" },
-{ name: "AKASH MOLLA", phone: "01604146729", address: "Keraniganj, Kadamtali, Kaliganj, Faridpur Sadar, Faridpur", status: "Pending", cod: "770" },
-{ name: "RAFIQUL ISLAM RAFIQU", phone: "01742590609", address: "Rahmanania Super Market, Debidwar New Market, Debidwar, Cumilla", status: "Pending", cod: "770" },
-{ name: "FORIDUL ISLAM", phone: "01762926292", address: "Kumarkhali, Kushtia", status: "Pending", cod: "770" },
-{ name: "MD JAHIRUL ISLAM", phone: "01705653009", address: "Sundarban Courier, Kandirpar Branch, Cumilla", status: "Pending", cod: "770" },
-{ name: "ALROKON", phone: "01859361010", address: "Al Rokon, Gauripur, BRTC Bus Counter, Daudkandi, Cumilla", status: "Pending", cod: "770" },
-{ name: "MD SHORAB HOSSAIN RAJU", phone: "01972632201", address: "Kaliganj, Jhenaidah", status: "Pending", cod: "770" },
-{ name: "MD. MAHBUB ALAM SALIM", phone: "01855190540", address: "Sundarban Courier Service, Chatak, Sunamganj", status: "Pending", cod: "770" },
-{ name: "S.M.RASHEDUJJAMAN", phone: "01910674137", address: "Amadi, Koyra, Khulna", status: "Pending", cod: "770" },
-{ name: "MD HANIF", phone: "01783721596", address: "Chatkhil Press Club, Chatkhil, Noakhali", status: "Pending", cod: "770" },
-{ name: "MD SHAH ALAM CHOWDHURY", phone: "01572556981", address: "Sundarbans Courier, Kulaura, Moulvibazar", status: "Pending", cod: "770" },
-{ name: "MD:FAZLE ALAHI", phone: "01723729289", address: "Arazi Sakoa, Sakoa, Boda, Panchagarh", status: "Pending", cod: "770" },
-{ name: "MD NAZMOL HASAN", phone: "01710543050", address: "Bahuria, Nalua, Sakhipur, Tangail", status: "Pending", cod: "770" },
-{ name: "MOSEH UDDIN", phone: "01840534956", address: "Munsiganj Bazar, Komol Nogor, Lakshmipur", status: "Pending", cod: "770" }
-];
-function normalizePhone(input) {
-const bnToEn = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
-let cleaned = input.replace(/[০-৯]/g, d => bnToEn[d]).replace(/[^0-9]/g, '');
-if (cleaned.startsWith('880')) cleaned = '0' + cleaned.slice(3);
-if (cleaned.length === 10 && !cleaned.startsWith('0')) cleaned = '0' + cleaned;
-return cleaned;
-}
-function enrichParcelRecord(record, index) {
-const addrLower = record.address.toLowerCase();
-let courier = "Steadfast Courier";
-let trackingLink = "https://steadfast.com.bd/t/";
-if (addrLower.includes("sundarban") || addrLower.includes("sundarbon") || addrLower.includes("sundor bon") || addrLower.includes("sondorbon")) {
-courier = "Sundarban Courier Service";
-trackingLink = "https://tracking.sundarbancourierltd.com/";
-} else if (addrLower.includes("pathao")) {
-courier = "Pathao Courier";
-trackingLink = "https://merchant.pathao.com/tracking";
-} else if (addrLower.includes("sa poribohon")) {
-courier = "S.A Paribahan";
-trackingLink = "https://www.saparibahan.com/";
-}
-const parts = record.address.split(',').map(p => p.trim()).filter(Boolean);
-const districtUpazila = parts.length >= 2
-? ${parts[parts.length - 2]}, ${parts[parts.length - 1]}
-: record.address;
-const trackingCode = JRB-2026-${String(1001 + index).padStart(4, '0')};
-return {
-...record,
-courier,
-districtUpazila,
-trackingCode,
-bookingDate: "১১ ডিসেম্বর, ২০২৬",
-trackingLink: courier === "Steadfast Courier" ? ${trackingLink}${trackingCode} : trackingLink
-};
-}
-const parcelDatabase = rawParcelData.map((item, idx) => enrichParcelRecord(item, idx));
-function quickSearch(phone) {
-document.getElementById('phoneInput').value = phone;
-handleSearch(phone);
-}
-function handleSearch(rawQuery) {
-const normalized = normalizePhone(rawQuery);
-const resultContainer = document.getElementById('resultContainer');
-const notFoundContainer = document.getElementById('notFoundContainer');
-const match = parcelDatabase.find(item => normalizePhone(item.phone) === normalized);
-if (!match) {
-resultContainer.classList.add('hidden');
-notFoundContainer.classList.remove('hidden');
-notFoundContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-if (!userStoppedManually) {
-speakSentenceList([
-"দুঃখিত! এই মোবাইল নম্বরে কোনো পার্সেল পাওয়া যায়নি। অনুগ্রহ করে সঠিক এগারো ডিজিটের মোবাইল নম্বর দিয়ে আবার চেষ্টা করুন।"
-], 0);
-}
-return;
-}
-notFoundContainer.classList.add('hidden');
-resultContainer.classList.remove('hidden');
-resultContainer.innerHTML = `
-<div class="space-y-6 animate-fade-in">
-<!-- Urgent Parcel Acceptance Callout Banner -->
-<div class="rounded-2xl bg-gradient-to-r from-amber-500/20 via-rose-600/20 to-amber-500/20 border-2 border-amber-400/70 p-5 sm:p-6 shadow-xl">
-<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-<div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 shadow-lg">
-<i data-lucide="package-open" class="w-7 h-7"></i>
-</div>
-<div>
-<div class="flex flex-wrap items-center gap-2 mb-1">
-<span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 text-xs font-extrabold uppercase">পার্সেল বুকিং সম্পন্ন ও পথে রয়েছে</span>
-<span class="text-xs text-amber-300 font-semibold">COD পরিমাণ: {match.cod} টাকা</span>
-</div>
-<h3 class="text-lg sm:text-xl font-bold text-white">
-সম্মানিত <span class="text-amber-300">{match.name}</span>, অনুগ্রহ করে দ্রুত আপনার পার্সেলটি গ্রহণ করুন!
-</h3>
-<p class="text-sm text-slate-200 mt-1 leading-relaxed">
-পার্সেলটি হাতে পাওয়ার পরে সংবাদ আপলোড থেকে শুরু করে ফটোকার্ড তৈরি, প্রেস আইডি কার্ড সক্রিয়করণ এবং প্রশাসনিক থেকে শুরু করে প্রতিটি বিষয় আপনাকে ধাপে ধাপে বুঝিয়ে দেওয়া হবে। তাই দয়া করে দ্রুত পার্সেলটি গ্রহণ করবেন।
-</p>
-</div>
-</div>
-</div>
-<!-- Step 1: Courier Parcel Details Card -->
-<div class="glass-panel rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl">
-<div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-<div class="flex items-center gap-2.5">
-<span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">প্রথম ধাপ</span>
-<h4 class="text-lg font-bold text-white">কুরিয়ার পার্সেলের বিস্তারিত তথ্য</h4>
-</div>
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40">
-<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-ইন ট্রানজিট / ডেলিভারি অপেক্ষমাণ (${match.status})
-</span>
-</div>
-<!-- 4-Step Visual Progress Tracker -->
-<div class="px-6 py-5 bg-slate-900/40 border-b border-slate-800/80">
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-<div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
-<div class="font-bold flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Booked</div>
-<div class="text-slate-300 mt-0.5">পার্সেল বুকিং সম্পন্ন</div>
-</div>
-<div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/50 text-amber-300">
-<div class="font-bold flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4"></i> In Transit</div>
-<div class="text-slate-200 mt-0.5">পার্সেল পথে রয়েছে</div>
-</div>
-<div class="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 text-slate-400">
-<div class="font-bold flex items-center gap-1.5"><i data-lucide="navigation" class="w-4 h-4"></i> Out for Delivery</div>
-<div class="mt-0.5">ডেলিভারির জন্য বের হবে</div>
-</div>
-<div class="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 text-slate-400">
-<div class="font-bold flex items-center gap-1.5"><i data-lucide="package-check" class="w-4 h-4"></i> Delivered</div>
-<div class="mt-0.5">পার্সেল গ্রহণ সম্পন্ন</div>
-</div>
-</div>
-</div>
-<!-- Detailed Info Grid -->
-<div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-<div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
-<span class="text-xs text-slate-400 block">প্রাপকের নাম</span>
-<span class="text-base font-bold text-white mt-0.5 block">{match.name}</span>
-</div>
-<div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
-<span class="text-xs text-slate-400 block">নিবন্ধিত মোবাইল নম্বর</span>
-<span class="text-base font-bold text-emerald-400 mt-0.5 block">{match.phone}</span>
-</div>
-<div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
-<span class="text-xs text-slate-400 block">জেলা ও উপজেলা</span>
-<span class="text-base font-semibold text-slate-200 mt-0.5 block">{match.districtUpazila}</span>
-</div>
-<div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
-<span class="text-xs text-slate-400 block">কুরিয়ার কোম্পানির নাম</span>
-<span class="text-base font-bold text-sky-400 mt-0.5 block">{match.courier}</span>
-</div>
-<div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 sm:col-span-2">
-<span class="text-xs text-slate-400 block">সম্পূর্ণ ডেলিভারি ঠিকানা</span>
-<span class="text-base font-medium text-white mt-0.5 block">{match.address}</span>
-</div>
-<div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
-<span class="text-xs text-slate-400 block">পার্সেল ট্র্যাকিং নম্বর</span>
-<span class="text-base font-mono font-bold text-amber-300 mt-0.5 block">{match.trackingCode}</span>
-</div>
-<div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
-<span class="text-xs text-slate-400 block">বুকিংয়ের তারিখ</span>
-<span class="text-base font-semibold text-slate-200 mt-0.5 block">{match.bookingDate}</span>
-</div>
-<div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
-<span class="text-xs text-slate-400 block">ডেলিভারি চার্জ / COD পরিমাণ</span>
-<span class="text-base font-bold text-rose-400 mt-0.5 block">{match.cod} টাকা (Cash on Delivery)</span>
-</div>
-<div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 flex flex-col justify-center">
-<span class="text-xs text-slate-400 block mb-1">কুরিয়ার ট্র্যাকিং লিংক</span>
-<a href="${match.trackingLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-sky-400 hover:text-sky-300 underline">
-<span>লাইভ কুরিয়ার ট্র্যাকিং দেখুন</span>
-<i data-lucide="external-link" class="w-4 h-4"></i>
-</a>
-</div>
-</div>
-</div>
-<!-- Step 2: Benefits & Post-Delivery Onboarding Roadmap -->
-<div class="glass-panel rounded-2xl overflow-hidden border border-emerald-500/30 shadow-2xl">
-<div class="bg-gradient-to-r from-emerald-950/90 to-slate-900 px-6 py-4 border-b border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
-<div class="flex items-center gap-2.5">
-<span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">দ্বিতীয় ধাপ</span>
-<h4 class="text-lg font-bold text-white">পার্সেল গ্রহণের পর আপনার জন্য কী কী সুবিধা ও প্রশিক্ষণ রয়েছে</h4>
-</div>
-</div>
-<div class="p-6 space-y-5">
-<div class="p-4 rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-200 text-sm sm:text-base leading-relaxed">
-<strong class="text-emerald-400">বিশেষ নির্দেশনা:</strong> পার্সেলটি হাতে পাওয়ার পরপরই আমাদের প্রতিনিধি সাপোর্ট টিমের মাধ্যমে আপনার <strong>নিজস্ব সাংবাদিক অ্যাকাউন্ট</strong> সক্রিয় করা হবে এবং <strong>সংবাদ আপলোড, ফটোকার্ড তৈরি, QR ভেরিফাইড প্রেস আইডি কার্ড ব্যবহার এবং প্রশাসনিক ও মাঠপর্যায়ের সাংবাদিকতার প্রতিটি নিয়ম</strong> হাতে-কলমে বুঝিয়ে দেওয়া হবে। পাশাপাশি আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-sm">
-<div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-<div class="font-bold text-indigo-400 mb-1">🤖 AI নিউজরুম ও অটোমেশন</div>
-<p class="text-xs text-slate-300 leading-relaxed">AI নিউজ রাইটিং, অডিও-ভিডিও সংবাদ আপলোড, স্বয়ংক্রিয় QR Code এবং নিজস্ব ড্যাশবোর্ড থেকে সংবাদ প্রকাশ।</p>
-</div>
-<div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-<div class="font-bold text-rose-400 mb-1">🖼️ ফটোকার্ড ও সোশ্যাল মিডিয়া</div>
-<p class="text-xs text-slate-300 leading-relaxed">আনলিমিটেড ফটোকার্ড টেমপ্লেট, বিজ্ঞাপন প্রদর্শন, ডিজিটাল পেপার কাটিং ও Facebook Share Branding।</p>
-</div>
-<div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-<div class="font-bold text-emerald-400 mb-1">🪪 QR ভেরিফাইড ডিজিটাল ID</div>
-<p class="text-xs text-slate-300 leading-relaxed">অনলাইন ভেরিফিকেশন সুবিধাযুক্ত অফিশিয়াল প্রেস আইডি কার্ড, OTP নিরাপত্তা ও জেলা-উপজেলা প্রোফাইল।</p>
-</div>
-<div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-<div class="font-bold text-amber-400 mb-1">📺 লাইভ টিভি ও মাল্টিমিডিয়া</div>
-<p class="text-xs text-slate-300 leading-relaxed">Live TV, IPTV, Online Radio, ফটো স্টোরি এবং জেলা-উপজেলা ভিত্তিক বিশেষ প্রতিবেদন প্রকাশ।</p>
-</div>
-<div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-<div class="font-bold text-sky-400 mb-1">⚖️ প্রশাসনিক ও পেশাগত গাইডলাইন</div>
-<p class="text-xs text-slate-300 leading-relaxed">সংবাদ সংগ্রহের নীতিমালা, পেশাগত প্রশিক্ষণ, অভিযোগ ব্যবস্থাপনা ও প্রাতিষ্ঠানিক প্রত্যয়ন সহযোগিতা।</p>
-</div>
-<div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-<div class="font-bold text-purple-400 mb-1">🚀 ১০০+ ডিজিটাল টুলস</div>
-<p class="text-xs text-slate-300 leading-relaxed">পার্সেল গ্রহণের পর ধাপে ধাপে আপনার ড্যাশবোর্ডে সব আধুনিক টুলস ও প্রশিক্ষণ উন্মুক্ত করে দেওয়া হবে।</p>
-</div>
-</div>
-<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-800">
-<p class="text-xs text-amber-300 font-medium">
-* কুরিয়ার ডেলিভারি ম্যানের কল রিসিভ করে পার্সেলটি বুঝে নিন এবং সাপোর্ট টিমকে জানান।
-</p>
-<a href="#instructions-section" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition">
-<span>পার্সেল গ্রহণের নিয়মাবলি দেখুন</span>
-<i data-lucide="arrow-down" class="w-4 h-4"></i>
-</a>
-</div>
-</div>
-</div>
-</div>
-`;
-lucide.createIcons();
-resultContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-// Speak personalized parcel status & acceptance instructions aloud
-if (!userStoppedManually) {
-speakSentenceList([
-সম্মানিত ${match.name}, আপনার পার্সেলের তথ্য পাওয়া গেছে।,
-আপনার পার্সেলটি ${match.courier} এর মাধ্যমে পাঠানো হয়েছে এবং বর্তমানে পথে রয়েছে। নির্ধারিত সিওডি পরিমাণ ${match.cod} টাকা।,
-"পার্সেলটি হাতে পাওয়ার পরে সংবাদ আপলোড থেকে শুরু করে প্রতিটি জিনিস বুঝিয়ে দেওয়া হবে এবং প্রশাসনিক থেকে শুরু করে সবকিছু তাই দয়া করে দ্রুত পার্সেলটি গ্রহণ করবেন।",
-"আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।"
-], 0);
-}
-}
-document.getElementById('trackingForm').addEventListener('submit', function(e) {
-e.preventDefault();
-const query = document.getElementById('phoneInput').value;
-handleSearch(query);
-});
-// Initialize Lucide icons on page load
-lucide.createIcons();
-</script>
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>দৈনিক জনতার রাষ্ট্রবার্তা | Official Parcel & Representative Management Portal</title>
+
+    <!-- Google Fonts: Hind Siliguri & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#050914',
+                            card: '#0F172A',
+                            crimson: '#E11D48',
+                            red: '#DC2626',
+                            gold: '#F59E0B',
+                            emerald: '#10B981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050914;
+            background-image:
+                radial-gradient(at 15% 10%, rgba(225, 29, 72, 0.16) 0px, transparent 45%),
+                radial-gradient(at 85% 15%, rgba(16, 185, 129, 0.12) 0px, transparent 45%),
+                radial-gradient(at 50% 80%, rgba(245, 158, 11, 0.08) 0px, transparent 50%),
+                linear-gradient(180deg, #050914 0%, #091124 55%, #050914 100%);
+            color: #F8FAFC;
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.76);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.58) 0%, rgba(15, 23, 42, 0.88) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(225, 29, 72, 0.45);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -15px rgba(225, 29, 72, 0.24);
+        }
+
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.22) 0%, rgba(15, 23, 42, 0) 68%);
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(245, 158, 11, 0.45); }
+            50% { border-color: rgba(245, 158, 11, 0.95); }
+        }
+
+        .urgent-pulse {
+            animation: pulse-border 2.2s infinite;
+        }
+
+        /* Voice Wave Animation */
+        .wave-bar {
+            width: 3px;
+            height: 14px;
+            border-radius: 9999px;
+            background-color: #34D399;
+            animation: waveAnim 1s infinite ease-in-out;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; height: 18px; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; height: 12px; }
+        .wave-bar:nth-child(4) { animation-delay: 0.45s; height: 16px; }
+
+        @keyframes waveAnim {
+            0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+            50% { transform: scaleY(1.1); opacity: 1; }
+        }
+
+        .paused-wave .wave-bar {
+            animation: none;
+            transform: scaleY(0.4);
+            opacity: 0.45;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-600 selection:text-white">
+
+    <!-- Top Official Notice Ticker -->
+    <div class="bg-gradient-to-r from-rose-700 via-red-600 to-rose-700 text-white py-2 px-4 text-sm font-medium border-b border-rose-500/30">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-white text-rose-700 animate-pulse">জরুরি নোটিশ</span>
+                <span>আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত • নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।</span>
+            </div>
+            <a href="#tracking-section" class="underline font-bold hover:text-amber-200 whitespace-nowrap">এখনই ট্র্যাক করুন →</a>
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-600 to-red-800 flex items-center justify-center shadow-lg shadow-rose-600/30 border border-rose-400/30 shrink-0">
+                    <i data-lucide="newspaper" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white">দৈনিক জনতার রাষ্ট্রবার্তা</h1>
+                        <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            GOVT. REGISTERED
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400">Official Parcel Tracking & Representative Management System</p>
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#tracking-section" class="hover:text-rose-400 transition">পার্সেল ট্র্যাকিং</a>
+                <a href="#features-section" class="hover:text-rose-400 transition">ডিজিটাল সুযোগ-সুবিধা</a>
+                <a href="#instructions-section" class="hover:text-rose-400 transition">গ্রহণ নির্দেশনা</a>
+                <a href="#account-section" class="hover:text-rose-400 transition">প্রতিনিধি অ্যাকাউন্ট</a>
+            </nav>
+
+            <!-- Voice Control Pill -->
+            <div class="flex items-center gap-2">
+                <button
+                    type="button"
+                    id="voiceToggleBtn"
+                    onclick="toggleVoiceNarration()"
+                    class="inline-flex items-center gap-2 bg-slate-800/95 hover:bg-slate-700 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-lg transition cursor-pointer"
+                    title="ভয়েস গাইড চালু বা বন্ধ করুন"
+                >
+                    <div id="waveIndicator" class="flex items-center gap-0.5 h-4 paused-wave">
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                    </div>
+                    <span id="voiceBtnText">ভয়েস শুনুন</span>
+                </button>
+
+                <a href="#tracking-section" class="hidden sm:inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-lg shadow-rose-600/25 transition">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                    <span>পার্সেল খুঁজুন</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Voice Subtitle / Status Bar -->
+    <div id="voiceCaptionBar" class="bg-slate-900/95 border-b border-emerald-500/25 py-2 px-4 transition-all">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5 text-emerald-300">
+                <i data-lucide="volume-2" class="w-4 h-4 shrink-0 text-emerald-400 animate-pulse"></i>
+                <span id="voiceLiveText" class="font-medium text-slate-200">
+                    স্বাগতম! ওয়েবসাইটের নির্দেশনা ও তথ্যগুলো স্বয়ংক্রিয়ভাবে ভয়েসের মাধ্যমে শোনানো হচ্ছে...
+                </span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="restartVoiceNarration()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition cursor-pointer">
+                    আবার শুনুন
+                </button>
+                <button type="button" onclick="stopVoiceNarration()" class="px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 text-xs border border-rose-700/50 transition cursor-pointer">
+                    বন্ধ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero & Primary Search Section -->
+    <section id="tracking-section" class="relative pt-10 pb-16 sm:pt-14 sm:pb-20 hero-glow">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Official Badge & Title -->
+            <div class="text-center max-w-4xl mx-auto mb-8">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold mb-4 shadow-lg">
+                    <i data-lucide="badge-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                    <span>আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
+                    আপনার গুরুত্বপূর্ণ সাংবাদিক ডকুমেন্ট ও <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-rose-500 to-amber-400">পার্সেল গ্রহণ করুন</span>
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
+                    আপনার নিবন্ধিত মোবাইল নম্বর দিয়ে পার্সেলের বর্তমান অবস্থা অনুসন্ধান করুন এবং পার্সেল গ্রহণের পর প্রাপ্য ডিজিটাল নিউজরুম, প্রেস আইডি কার্ড ও প্রশাসনিক সুযোগ-সুবিধা সম্পর্কে বিস্তারিত জানুন।
+                </p>
+            </div>
+
+            <!-- Main Search Box -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-700/70 max-w-4xl mx-auto relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-rose-600 via-amber-500 to-emerald-500"></div>
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i data-lucide="package-search" class="w-5 h-5 text-rose-500"></i>
+                            আপনার তথ্য অনুসন্ধান করুন
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400">মোবাইল নম্বর দিয়ে পার্সেল ট্র্যাক করুন (যেমন: 01889900018)</p>
+                    </div>
+                    <div class="inline-flex items-start sm:items-center gap-2 bg-gradient-to-r from-emerald-500/15 to-amber-500/15 text-amber-200 px-3.5 py-2 rounded-xl border border-amber-400/35 text-xs font-semibold leading-snug max-w-md">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 sm:mt-0"></i>
+                        <span>আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে</span>
+                    </div>
+                </div>
+
+                <form id="trackingForm" class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i data-lucide="phone" class="w-5 h-5 text-slate-400"></i>
+                        </div>
+                        <input
+                            type="text"
+                            id="phoneInput"
+                            placeholder="আপনার নিবন্ধিত মোবাইল নম্বর লিখুন (১১ ডিজিট)..."
+                            class="w-full pl-12 pr-4 py-4 bg-slate-900/90 border border-slate-700 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/25 rounded-xl text-white placeholder-slate-500 text-base sm:text-lg outline-none transition"
+                            required
+                        >
+                    </div>
+                    <button
+                        type="submit"
+                        class="bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 transition cursor-pointer text-base sm:text-lg whitespace-nowrap"
+                    >
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                        <span>তথ্য অনুসন্ধান করুন</span>
+                    </button>
+                </form>
+
+                <!-- Quick Test Samples -->
+                <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                    <span>নমুনা নম্বর দিয়ে পরীক্ষা করুন:</span>
+                    <button type="button" onclick="quickSearch('01889900018')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">01889900018</button>
+                    <button type="button" onclick="quickSearch('01332718231')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">01332718231</button>
+                    <button type="button" onclick="quickSearch('01356444809')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">01356444809</button>
+                    <button type="button" onclick="quickSearch('01737200221')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">01737200221</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Search Result Container -->
+            <div id="resultContainer" class="hidden mt-8 max-w-4xl mx-auto"></div>
+
+            <!-- Error / Not Found Message -->
+            <div id="notFoundContainer" class="hidden mt-8 max-w-2xl mx-auto glass-panel border border-rose-500/40 rounded-2xl p-6 text-center">
+                <div class="w-12 h-12 rounded-full bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="alert-circle" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-lg font-bold text-white mb-1">দুঃখিত! এই মোবাইল নম্বরে কোনো পার্সেল পাওয়া যায়নি</h4>
+                <p class="text-sm text-slate-400 mb-4">অনুগ্রহ করে আপনার আবেদনের সময় ব্যবহৃত সঠিক ১১ ডিজিটের মোবাইল নম্বরটি যাচাই করে পুনরায় চেষ্টা করুন।</p>
+                <a href="#account-section" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300">
+                    <i data-lucide="headphones" class="w-4 h-4"></i>
+                    <span>অফিসিয়াল সাপোর্ট সেন্টারে যোগাযোগ করুন</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Homepage Main Notice Banner -->
+    <section class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 border-l-4 border-l-amber-500 urgent-pulse relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 text-amber-400 font-bold text-sm">
+                        <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                        <span>হোমপেজের প্রধান নোটিশ • অত্যন্ত গুরুত্বপূর্ণ</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">সম্মানিত প্রিয় প্রতিনিধি ও সদস্য</h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        আপনার মূল্যবান পার্সেলটি ইতোমধ্যে আপনার ঠিকানায় পাঠানো হয়েছে। অনুগ্রহ করে কুরিয়ার ডেলিভারি ম্যানের কাছ থেকে আপনার গুরুত্বপূর্ণ পার্সেলটি ব্যক্তিগতভাবে গ্রহণ করুন।
+                        <span class="text-amber-300 font-medium">পার্সেলটি হাতে পাওয়ার পর আপনার সাংবাদিকতার প্রয়োজনীয় ডকুমেন্ট, নিজস্ব প্রতিনিধি অ্যাকাউন্ট, নিউজ আপলোড সিস্টেম, ফটোকার্ড তৈরি, সংবাদ প্রকাশ এবং প্রশাসনিক থেকে শুরু করে প্রতিটি ডিজিটাল সুযোগ-সুবিধা ব্যবহারের সম্পূর্ণ নিয়ম আপনাকে বুঝিয়ে দেওয়া হবে।</span>
+                    </p>
+                    <p class="text-emerald-300 text-xs sm:text-sm font-semibold">
+                        ★ আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।
+                    </p>
+                </div>
+                <div class="shrink-0 w-full lg:w-auto">
+                    <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-center">
+                        <p class="text-xs text-amber-300 font-semibold uppercase tracking-wider mb-1">নির্ধারিত COD পরিমাণ</p>
+                        <p class="text-3xl font-bold text-white">৭৭০ <span class="text-base font-normal text-slate-300">টাকা</span></p>
+                        <p class="text-xs text-slate-400 mt-1">পার্সেল গ্রহণ করে যাত্রা শুরু করুন</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Digital Features & Facilities -->
+    <section id="features-section" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-rose-400 font-semibold text-sm tracking-wide uppercase">পার্সেল গ্রহণের পর প্রাপ্য সুবিধাসমূহ</span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2 mb-3">
+                পার্সেল হাতে পাওয়ার পর উপভোগ করুন আধুনিক ডিজিটাল সাংবাদিকতার অভিজ্ঞতা
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base">
+                প্রতিনিধি ব্যবস্থাপনা এখন আরও সহজ, দ্রুত ও স্মার্ট! সংবাদ লেখা থেকে শুরু করে ফটোকার্ড, ফেসবুক শেয়ার, সাংবাদিক ব্যবস্থাপনা, বিজ্ঞাপন ও সংবাদ প্রকাশ—সবকিছু এক প্ল্যাটফর্মে।
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <!-- Card 1: AI Newsroom -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+                <div class="flex items-center gap-3.5 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                        <i data-lucide="bot" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">🤖 AI নিউজরুম ও অটোমেশন</h3>
+                        <p class="text-xs text-slate-400">স্মার্ট সংবাদ লেখা ও স্বয়ংক্রিয় প্রকাশনা সিস্টেম</p>
+                    </div>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-300">
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> AI প্রযুক্তির মাধ্যমে নিউজ রাইটিং</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> অডিও সংবাদ আপলোড</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> ভিডিও সংবাদ আপলোড</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> স্বয়ংক্রিয় QR Code তৈরি</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> নিজস্ব অ্যাকাউন্ট থেকে সংবাদ ব্যবস্থাপনা</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> সংবাদ সম্পাদনা ও প্রকাশের ব্যবস্থাপনা</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> ডিজিটাল সংবাদ আর্কাইভ</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> অটোমেটেড নিউজ ওয়ার্কফ্লো</li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Photocard & Social Media -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+                <div class="flex items-center gap-3.5 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                        <i data-lucide="image" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">🖼️ ফটোকার্ড ও সোশ্যাল মিডিয়া</h3>
+                        <p class="text-xs text-slate-400">এক ক্লিকে ব্র্যান্ডেড ফটোকার্ড ও ডিজিটাল কাটিং</p>
+                    </div>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-300">
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> আনলিমিটেড ফটোকার্ড টেমপ্লেট</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> নিজস্ব সংবাদ দিয়ে ফটোকার্ড তৈরি</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> ফটোকার্ডে বিজ্ঞাপন প্রদর্শনের সুবিধা</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> ডিজিটাল পেপার কাটিং</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Facebook Share Branding</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> নিউজ ব্যানার ও প্রচারণামূলক ডিজাইন</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> সংবাদভিত্তিক ছবি ও গ্যালারি</li>
+                </ul>
+            </div>
+
+            <!-- Card 3: Journalist Management System -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+                <div class="flex items-center gap-3.5 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <i data-lucide="id-card" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">🪪 সাংবাদিক ব্যবস্থাপনা সিস্টেম</h3>
+                        <p class="text-xs text-slate-400">QR ভেরিফাইড আইডি কার্ড ও প্রতিনিধি ড্যাশবোর্ড</p>
+                    </div>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-300">
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> নিজস্ব প্রতিনিধি অ্যাকাউন্ট ও ড্যাশবোর্ড</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> প্রতিনিধি নিবন্ধন ও প্রোফাইল ব্যবস্থাপনা</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> সংবাদ জমা ও সম্পাদকের অনুমোদন</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> OTP ভেরিফিকেশন নিরাপত্তা</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> QR Code-সহ ডিজিটাল ID Card</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> SMS ও ইমেইল নোটিফিকেশন</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> জেলা ও উপজেলা ভিত্তিক ব্যবস্থাপনা</li>
+                </ul>
+            </div>
+
+            <!-- Card 4: Live Media & Multimedia -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+                <div class="flex items-center gap-3.5 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                        <i data-lucide="tv" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">📺 লাইভ মিডিয়া ও মাল্টিমিডিয়া</h3>
+                        <p class="text-xs text-slate-400">সরাসরি সম্প্রচার ও মাল্টিমিডিয়া সাংবাদিকতা</p>
+                    </div>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-300">
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Live TV ও IPTV সম্প্রচার</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Online Radio সংযুক্তি</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Video News ও Photo Story</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Photo Gallery ও আর্কাইভ</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Opinion ও মতামত প্রকাশ</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Online Poll ও Reaction</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> জেলা-উপজেলা ভিত্তিক সংবাদ প্রকাশ</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 5: Legal, Administrative & Professional Support + 100+ Counter -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6 sm:p-7">
+                <div class="flex items-center gap-3.5 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-sky-400">
+                        <i data-lucide="scale" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">⚖️ আইনি, প্রশাসনিক ও পেশাগত সহযোগিতা</h3>
+                        <p class="text-xs text-slate-400">মাঠপর্যায়ের সাংবাদিকতায় প্রাতিষ্ঠানিক দিকনির্দেশনা</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-300 mb-4">
+                    <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> সাংবাদিকতার প্রয়োজনীয় প্রশাসনিক তথ্য ও নির্দেশনা</div>
+                    <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> সংবাদ সংগ্রহ ও প্রকাশের নীতিমালা</div>
+                    <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> সাংবাদিকতার পেশাগত প্রশিক্ষণ ও গাইডলাইন</div>
+                    <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> সংবাদ সংশোধন ও অভিযোগ ব্যবস্থাপনা</div>
+                    <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> নির্বাচনী সংবাদ ও মাঠপর্যায়ের প্রতিবেদনে সহযোগিতা</div>
+                    <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 mt-1 shrink-0"></i> প্রযোজ্য নিয়ম অনুযায়ী পরিচয় যাচাই ও প্রত্যয়ন</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs text-slate-300 leading-relaxed">
+                    <strong class="text-emerald-400">বিশেষ ঘোষণা:</strong> আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে। সরকারি সুযোগ-সুবিধা, নির্বাচনী দায়িত্ব ও প্রশাসনিক স্বীকৃতির ক্ষেত্রে সংশ্লিষ্ট কর্তৃপক্ষের নীতিমালা ও অনুমোদন প্রযোজ্য।
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-center items-center text-center bg-gradient-to-br from-rose-950/50 via-slate-900 to-slate-900 border border-rose-500/30">
+                <div class="text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-rose-400 mb-2">
+                    ১০০+
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2">আরও ১০০টির বেশি ডিজিটাল সুবিধা</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    প্রতিনিধিদের কাজ সহজ করতে অতিরিক্ত ফিচার ও টুলস পর্যায়ক্রমে যুক্ত করা হচ্ছে। পার্সেল গ্রহণের পর প্রতিটি টুলসের ব্যবহারবিধি ধাপে ধাপে বুঝিয়ে দেওয়া হবে।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5 & 6: Parcel Receiving Instructions & Account Dashboard Modules -->
+    <section id="instructions-section" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <!-- Parcel Receiving Special Instructions -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-700/70">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 text-xs font-bold mb-3">
+                    <i data-lucide="package-check" class="w-4 h-4"></i>
+                    <span>জরুরি করণীয়</span>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">পার্সেল গ্রহণের জন্য বিশেষ নির্দেশনা</h3>
+                <p class="text-sm text-slate-400 mb-6">আপনার জন্য পাঠানো গুরুত্বপূর্ণ সাংবাদিকতার ডকুমেন্ট ও প্রয়োজনীয় সামগ্রী যথাযথভাবে বুঝে নিন:</p>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">১</div>
+                        <p class="text-slate-200 text-sm sm:text-base">কুরিয়ার ডেলিভারি ম্যানের ফোন কল গুরুত্বসহকারে গ্রহণ করুন।</p>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">২</div>
+                        <p class="text-slate-200 text-sm sm:text-base">ডেলিভারি ম্যানের কাছ থেকে পার্সেলটি ব্যক্তিগতভাবে গ্রহণ করুন (COD: ৭৭০ টাকা)।</p>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">৩</div>
+                        <p class="text-slate-200 text-sm sm:text-base">পার্সেলের ভেতরে থাকা প্রেস আইডি কার্ড, ডকুমেন্ট ও সামগ্রী যাচাই করুন।</p>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">৪</div>
+                        <p class="text-slate-200 text-sm sm:text-base">পার্সেল গ্রহণের পর প্রতিনিধি ব্যবস্থাপনা, সংবাদ আপলোড ও প্রশাসনিক নিয়মাবলি বুঝে নিন।</p>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">৫</div>
+                        <p class="text-slate-200 text-sm sm:text-base">যেকোনো প্রয়োজনে পত্রিকার অফিসিয়াল যোগাযোগ মাধ্যমে সরাসরি যোগাযোগ করুন।</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm font-medium flex items-center gap-3">
+                    <i data-lucide="sparkles" class="w-5 h-5 shrink-0"></i>
+                    <span>অনুগ্রহ করে দ্রুত আপনার মূল্যবান পার্সেলটি গ্রহণ করে ডিজিটাল সাংবাদিকতার যাত্রা শুরু করুন।</span>
+                </div>
+            </div>
+
+            <!-- Section 6: Account Activation Preview -->
+            <div id="account-section" class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-700/70">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold mb-3">
+                    <i data-lucide="user-check" class="w-4 h-4"></i>
+                    <span>পার্সেল গ্রহণের পর সক্রিয় হবে</span>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">আপনার নিজস্ব সাংবাদিক অ্যাকাউন্ট প্রস্তুত!</h3>
+                <p class="text-sm text-slate-400 mb-6">পার্সেল গ্রহণের পর প্রতিনিধিরা পাবেন নিজস্ব অ্যাকাউন্ট ম্যানেজমেন্ট সিস্টেম। ড্যাশবোর্ডে যে মডিউলগুলো থাকবে:</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 text-rose-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">Personal Dashboard</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="user" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">My Profile</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="file-text" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">My News</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="upload-cloud" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">Upload News</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="video" class="w-4 h-4 text-purple-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">Audio & Video</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="image-plus" class="w-4 h-4 text-pink-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">Photo Card Maker</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="badge-check" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">My ID Card</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="qr-code" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">QR Verification</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="check-square" class="w-4 h-4 text-lime-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">Approval Status</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="bell" class="w-4 h-4 text-orange-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">Notification Center</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5 col-span-2 sm:col-span-2">
+                        <i data-lucide="life-buoy" class="w-4 h-4 text-rose-400 shrink-0"></i>
+                        <span class="text-xs sm:text-sm font-medium text-slate-200">24/7 Representative Support Center</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-12 border-t border-slate-800/80 bg-slate-950/90 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <h4 class="text-lg font-bold text-white">দৈনিক জনতার রাষ্ট্রবার্তা</h4>
+                <p class="text-xs text-slate-400 mt-1">
+                    আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।
+                </p>
+                <p class="text-[11px] text-slate-500 mt-1">
+                    জাতীয় দৈনিক জনতার রাষ্ট্রবার্তা পত্রিকার পক্ষ থেকে সাংবাদিক, প্রতিনিধি ও সদস্যদের জন্য পরিচালিত অফিসিয়াল পার্সেল ট্র্যাকিং এবং প্রতিনিধি ব্যবস্থাপনা সিস্টেম।
+                </p>
+            </div>
+            <div class="text-xs text-slate-400">
+                <p>© ২০২৬ দৈনিক জনতার রাষ্ট্রবার্তা। সর্বস্বত্ব সংরক্ষিত।</p>
+                <p class="mt-1 text-slate-500">Official Parcel & Representative Management Portal</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. AUTOMATIC BENGALI VOICE NARRATION ENGINE
+        // ==========================================
+        const fullSiteNarrationScript = [
+            "দৈনিক জনতার রাষ্ট্রবার্তা অফিশিয়াল পার্সেল এবং প্রতিনিধি ব্যবস্থাপনা পোর্টালে আপনাকে স্বাগতম।",
+            "আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত। নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।",
+            "সম্মানিত প্রিয় প্রতিনিধি ও সদস্য, আপনার মূল্যবান পার্সেলটি ইতোমধ্যে আপনার ঠিকানায় পাঠানো হয়েছে। অনুগ্রহ করে কুরিয়ার ডেলিভারি ম্যানের কাছ থেকে আপনার গুরুত্বপূর্ণ পার্সেলটি ব্যক্তিগতভাবে গ্রহণ করুন।",
+            "ওয়েবসাইটের উপরের সার্চ বক্সে আপনার নিবন্ধিত এগারো ডিজিটের মোবাইল নম্বর লিখে আপনার পার্সেলের বর্তমান অবস্থা ও ঠিকানা দেখে নিন।",
+            "পার্সেলটি হাতে পাওয়ার পরে সংবাদ আপলোড থেকে শুরু করে ফটোকার্ড তৈরি, কিউআর ভেরিফাইড প্রেস আইডি কার্ড, এআই নিউজরুম এবং প্রশাসনিক থেকে শুরু করে প্রতিটি বিষয় আপনাকে ধাপে ধাপে বুঝিয়ে দেওয়া হবে। তাই দয়া করে দ্রুত আপনার পার্সেলটি গ্রহণ করবেন।"
+        ];
+
+        let isSpeaking = false;
+        let currentSentenceIndex = 0;
+        let userStoppedManually = false;
+
+        function getBestBengaliVoice() {
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices || voices.length === 0) return null;
+            return voices.find(v => v.lang === 'bn-BD' && v.name.toLowerCase().includes('google')) ||
+                   voices.find(v => v.lang === 'bn-IN' && v.name.toLowerCase().includes('google')) ||
+                   voices.find(v => v.lang.startsWith('bn')) ||
+                   null;
+        }
+
+        function updateVoiceUI(active, currentText = "") {
+            const waveIndicator = document.getElementById('waveIndicator');
+            const voiceBtnText = document.getElementById('voiceBtnText');
+            const voiceLiveText = document.getElementById('voiceLiveText');
+
+            if (active) {
+                waveIndicator.classList.remove('paused-wave');
+                voiceBtnText.textContent = "ভয়েস চলছে...";
+                if (currentText) voiceLiveText.textContent = currentText;
+            } else {
+                waveIndicator.classList.add('paused-wave');
+                voiceBtnText.textContent = "ভয়েস শুনুন";
+            }
+        }
+
+        function speakSentenceList(sentences, index = 0) {
+            if (!('speechSynthesis' in window)) return;
+            if (index >= sentences.length) {
+                isSpeaking = false;
+                updateVoiceUI(false);
+                document.getElementById('voiceLiveText').textContent = "সকল নির্দেশনা শোনানো সম্পন্ন হয়েছে। পুনরায় শুনতে 'আবার শুনুন' বাটনে ক্লিক করুন।";
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(sentences[index]);
+            const bnVoice = getBestBengaliVoice();
+            if (bnVoice) {
+                utterance.voice = bnVoice;
+            }
+            utterance.lang = 'bn-BD';
+            utterance.rate = 0.96;
+            utterance.pitch = 1.05;
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                currentSentenceIndex = index;
+                updateVoiceUI(true, sentences[index]);
+            };
+
+            utterance.onend = () => {
+                if (!userStoppedManually && isSpeaking) {
+                    speakSentenceList(sentences, index + 1);
+                }
+            };
+
+            utterance.onerror = () => {
+                isSpeaking = false;
+                updateVoiceUI(false);
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function startSiteVoiceNarration() {
+            userStoppedManually = false;
+            speakSentenceList(fullSiteNarrationScript, 0);
+        }
+
+        function stopVoiceNarration() {
+            userStoppedManually = true;
+            isSpeaking = false;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            updateVoiceUI(false);
+            document.getElementById('voiceLiveText').textContent = "ভয়েস গাইড বন্ধ করা হয়েছে। পুনরায় শুনতে 'ভয়েস শুনুন' বাটনে ক্লিক করুন।";
+        }
+
+        function restartVoiceNarration() {
+            userStoppedManually = false;
+            speakSentenceList(fullSiteNarrationScript, 0);
+        }
+
+        function toggleVoiceNarration() {
+            if (isSpeaking) {
+                stopVoiceNarration();
+            } else {
+                startSiteVoiceNarration();
+            }
+        }
+
+        window.addEventListener('load', () => {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                setTimeout(() => {
+                    if (!userStoppedManually && !isSpeaking) {
+                        startSiteVoiceNarration();
+                    }
+                }, 600);
+            }
+        });
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                if (!userStoppedManually && !isSpeaking) {
+                    startSiteVoiceNarration();
+                }
+            };
+        }
+
+        ['click', 'touchstart', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, function unlockSpeechOnce() {
+                if (!userStoppedManually && !isSpeaking && currentSentenceIndex === 0) {
+                    startSiteVoiceNarration();
+                }
+                window.removeEventListener(evt, unlockSpeechOnce);
+            }, { once: true });
+        });
+
+        // ==========================================
+        // 2. REPRESENTATIVE PARCEL DATASET & SEARCH
+        // ==========================================
+        const rawParcelData = [
+            { name: "AZIZUR RAHMAN", phone: "01889900018", address: "Shantirhat, Fatikchhari Uttar, Fatikchhari, Chattogram", status: "Pending", cod: "770" },
+            { name: "MD MEHDI HASSAN FORHAD", phone: "01332718231", address: "Jibonpur, Haripur, Thakurgaon", status: "Pending", cod: "770" },
+            { name: "MD NADIM MAHMUD", phone: "01328133713", address: "Birampur, Hakimpur, Dinajpur", status: "Pending", cod: "770" },
+            { name: "SUZON AHMED", phone: "01964897452", address: "Madarganj, Jamalpur", status: "Pending", cod: "770" },
+            { name: "M.MAMUNUR RASHID", phone: "01878105354", address: "Jaldi, Mia Bazar, Banshkhali, Chattogram", status: "Pending", cod: "770" },
+            { name: "MD YEASIN ALI KHAN", phone: "01774227004", address: "Dowarabazar, Sunamganj", status: "Pending", cod: "770" },
+            { name: "MD.SAIFUL ISLAM RANA", phone: "01727533085", address: "Kathalia Jorapol Bazar 4no Ward, Kathalia, Jhalokathi", status: "Pending", cod: "770" },
+            { name: "SUHAG MIA", phone: "01701300555", address: "Sundarban Courier Service, Netrokona Sadar, Netrokona", status: "Pending", cod: "770" },
+            { name: "ABU TALEB", phone: "01317404982", address: "Joldhaka, Nilfamary", status: "Pending", cod: "770" },
+            { name: "FORHAD KHAN", phone: "01957658546", address: "Narayanganj Police Line, Narayanganj", status: "Pending", cod: "770" },
+            { name: "MD AOWLAD SHAK", phone: "01306274378", address: "Nashullya Government Primary School, Haluaghat, Mymensingh", status: "Pending", cod: "770" },
+            { name: "ABU RAIHAN", phone: "01620907482", address: "4/A/1 Mayakanon Jame Masjid, Basabo, Sabujbag, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD SUJON ISLAM SAJED", phone: "01873837572", address: "Sector 4, Road 10, Uttara, Dhaka", status: "Pending", cod: "770" },
+            { name: "HABIBUR SHAIKH", phone: "01724969623", address: "Rampura Ulon Bazar, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD LIPU HOSSAIN", phone: "01340211782", address: "Patgram, Lalmonirhat", status: "Pending", cod: "770" },
+            { name: "SHOPEN KAN", phone: "01718774039", address: "Brahmanbaria Sadar, Brahmanbaria", status: "Pending", cod: "770" },
+            { name: "MD.ZAHIDUL ISLAM (ZAHID)", phone: "01785352558", address: "Kalai, Joypurhat", status: "Pending", cod: "770" },
+            { name: "ISMAIL HOSSEN", phone: "01795098431", address: "Kakrail Mor, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD SAHARAJ HUSAN", phone: "01867558868", address: "Char Elahi, Company Guns, Noakhali", status: "Pending", cod: "770" },
+            { name: "NOYON MOROL", phone: "01911111184", address: "Steadfast, Fakirhat, Bagerhat", status: "Pending", cod: "770" },
+            { name: "ASADUZZAMAN", phone: "01778857514", address: "Tetulia, Panchagarh", status: "Pending", cod: "770" },
+            { name: "SHIHABULLAH MARUF", phone: "01733368304", address: "Bogura Sadar 3 Matha, Bogura Sadar, Bogura", status: "Pending", cod: "770" },
+            { name: "ENAMUL HAQUE NOMAN", phone: "01861552223", address: "Chowddogram Bazar, Sundarban Courier Service, Notun Rasta, Chowddogram, Cumilla", status: "Pending", cod: "770" },
+            { name: "HASIBUR RAHMAN HASIB", phone: "01823833791", address: "Chokoria, Cox's Bazar", status: "Pending", cod: "770" },
+            { name: "মোঃ রাকিব হোসেন", phone: "01356444809", address: "Pirgacha Upazila, Rangpur", status: "Pending", cod: "770" },
+            { name: "MD. BADRUJJAMAN BIPLOB", phone: "01571241303", address: "Sundarban, Fulbari, Lalmonirhat", status: "Pending", cod: "770" },
+            { name: "MD SHAHA RIGAN", phone: "01306471417", address: "38 No Ward, South Halishahar, Cement Hostel, Bandar Chattogram, Chattogram", status: "Pending", cod: "770" },
+            { name: "M, M SOHEL AHSAN", phone: "01756209650", address: "Alamdanga, Chuadanga", status: "Pending", cod: "770" },
+            { name: "MOHAMMAD RABBANI ISLAM", phone: "01633076043", address: "Domar, Nilphamari", status: "Pending", cod: "770" },
+            { name: "SAYED AHMED ZUBAYER", phone: "01936697930", address: "Bagan Para, Chuadanga Sadar, Chuadanga", status: "Pending", cod: "770" },
+            { name: "MD KAMRUL HASAN NURUL MOLLA", phone: "01319135575", address: "Vhobanigong, Baghmara, Rajshahi", status: "Pending", cod: "770" },
+            { name: "MD ALI HOSSAIN", phone: "01719935601", address: "BBA SS Road, Sadar, Bhola", status: "Pending", cod: "770" },
+            { name: "SHAHABUL KORIM", phone: "01714917667", address: "Satgaon Notun Bazar, Fatepur, Bishwambharpur, Sunamganj", status: "Pending", cod: "770" },
+            { name: "SREE RAMKRESHNO", phone: "01718788208", address: "Nageshwari, Kurigram", status: "Pending", cod: "770" },
+            { name: "MD DULAL HOSSAIN", phone: "01750349049", address: "Badam Bari, New Technic School and College, Baliadangi, Thakurgoan", status: "Pending", cod: "770" },
+            { name: "MD MASUDUR RAHMAN", phone: "01911232271", address: "Bangdanga Bazar, Bagharpara, Jessore", status: "Pending", cod: "770" },
+            { name: "JAWAN UDDIN", phone: "01782272977", address: "Pathao Courier, Eidgah, Cox's Bazar", status: "Pending", cod: "770" },
+            { name: "M M BAKIBILLAH", phone: "01753834316", address: "Mathbaria, Sapleja, Pirojpur", status: "Pending", cod: "770" },
+            { name: "MD ROMON MIA", phone: "01773002319", address: "Bancharampur, Brahmanbaria", status: "Pending", cod: "770" },
+            { name: "MONIR AHMED", phone: "01781362140", address: "Chunarughat Uttar Bazar, Chunarughat, Habiganj", status: "Pending", cod: "770" },
+            { name: "DIPU", phone: "01340945374", address: "Gorai South Textile Gate, Mirzapur, Ulipur, Kurigram", status: "Pending", cod: "770" },
+            { name: "MD KHADEMUL ISLAM", phone: "01811549190", address: "Baliadangi, Thakurgaon", status: "Pending", cod: "770" },
+            { name: "MD JILHOZ KHAN", phone: "01935263167", address: "Sundarban, Kushtia Sadar, Kushtia", status: "Pending", cod: "770" },
+            { name: "JABED AHMED RIPON", phone: "01819834522", address: "Nowa Goan 1 Nong Word, Srimangol, Moulvibazar", status: "Pending", cod: "770" },
+            { name: "SAIFUL ISLAM SAIF", phone: "01783078000", address: "Ibrahimpur, Nabinagar, Brahmanbaria", status: "Pending", cod: "770" },
+            { name: "M AIYUB MAHMUD SIMANTO", phone: "01712472597", address: "Gram Shripur, Post Office Borochawna, Sakhipur, Tangail", status: "Pending", cod: "770" },
+            { name: "MD ZIHAD BISWAS", phone: "01967628177", address: "Rajapur Bazar, Mohammadpur, Magura", status: "Pending", cod: "770" },
+            { name: "RISUL ISLAM JONY", phone: "01740997137", address: "Borhanuddin Bazar, Borhanuddin, Bhola", status: "Pending", cod: "770" },
+            { name: "MD.MANIRUL ISLAM", phone: "01730953715", address: "Speed Fast Courier Service, Meherpur 7100", status: "Pending", cod: "770" },
+            { name: "SK MUSTAKIM ISLAM", phone: "01617628862", address: "Nebakhali, Jagannathpur, Satkhira Sadar, Satkhira", status: "Pending", cod: "770" },
+            { name: "MD BIJOY", phone: "01916161962", address: "Kajirhat Bazar, Union Samne, Jajira, Shariatpur", status: "Pending", cod: "770" },
+            { name: "MD. MONJUR RAHMAN", phone: "01711293888", address: "Poba, Rajshahi", status: "Pending", cod: "770" },
+            { name: "MD MUSFEKUR RAHOMAN", phone: "01816134098", address: "Pashchim Kajipara, Ghoraghat Paurashava, Ghoraghat, Dinajpur", status: "Pending", cod: "770" },
+            { name: "JAMAL UDDIN", phone: "01835413786", address: "Hajirhat-3731, Komolnagar, Laxmipur", status: "Pending", cod: "770" },
+            { name: "POBITRO KUMAR BARMON", phone: "01621634599", address: "Pirgachha, Rangpur", status: "Pending", cod: "770" },
+            { name: "ABDULLAH AL MAHMUD ARMAN", phone: "01840006387", address: "Kutubjum, Noya Para, Moheshkhali, Cox's Bazar", status: "Pending", cod: "770" },
+            { name: "SUMON CHANDRA DEY", phone: "01540317457", address: "Dhaka Shaymoli, Sheer Bangla Krishi University, Borhunuddin, Bhola", status: "Pending", cod: "770" },
+            { name: "মোঃ জামিরুল ইসলাম", phone: "01411129209", address: "Sardarpara, Panchbibi, Joypurhat", status: "Pending", cod: "770" },
+            { name: "DALWER HOSSEN", phone: "01796984470", address: "Paikgacha, Kopilmuni, Sundarban Courier Service", status: "Pending", cod: "770" },
+            { name: "MD NABIUR RAHMAN DEWAN", phone: "01713625357", address: "Bhulta, Gausiya Market, Rupganj, Narayanganj", status: "Pending", cod: "770" },
+            { name: "DEWAN MANIK", phone: "01795661248", address: "Vulta, Gausia, Rupganj, Narayanganj", status: "Pending", cod: "770" },
+            { name: "MD SHAMIM GAZI", phone: "01777365969", address: "Goalandamor, Ahladipur, Rajbari Sadar, Rajbari", status: "Pending", cod: "770" },
+            { name: "IFAT MOHAMAD JIHAN", phone: "01772694049", address: "Tamij Market, Lakshmipur, Kamalnagar", status: "Pending", cod: "770" },
+            { name: "JAHURUL ISLAM", phone: "01891862827", address: "Madhupur Upazila, Tangail", status: "Pending", cod: "770" },
+            { name: "MD KABIR HOSSAIN", phone: "01928576838", address: "Ashuli Bazar, Saver, Dhaka", status: "Pending", cod: "770" },
+            { name: "SAHADAT HOSSAIN", phone: "01403160356", address: "Faridganj, Chandpur", status: "Pending", cod: "770" },
+            { name: "MD MOZIBOR RAHMAN", phone: "01725104129", address: "Faridpur, Pabna", status: "Pending", cod: "770" },
+            { name: "MD MOMTAZUR RAHMAN", phone: "01931421709", address: "Datbhanga, Roumari, Kurigram", status: "Pending", cod: "770" },
+            { name: "HAZRAT ALI", phone: "01717217210", address: "Sundarban Express Transportation System Ltd, Lalmonirhat", status: "Pending", cod: "770" },
+            { name: "MD ASHARAFUL ISLAM ASAD MONDAL", phone: "01711651209", address: "Sundarban Courier Service, Jhenaidah Sadar, Jhenaidah", status: "Pending", cod: "770" },
+            { name: "FOKIR MD HASAN", phone: "01613274702", address: "Shibnagar, Gobindaganj, Chatak, Sunamganj", status: "Pending", cod: "770" },
+            { name: "MD SHOHIDUL ISLAM", phone: "01407318932", address: "Sherpur Sadar, Sherpur", status: "Pending", cod: "770" },
+            { name: "MD ARIFUL ISLAM SUJON", phone: "01725028289", address: "Sundor Bon, Aditmari, Lalmonirhat", status: "Pending", cod: "770" },
+            { name: "OMUR FARUK (SUMON)", phone: "01835622394", address: "Chikonchara Bazar, Bagan Bazar Union, Bhujpur Thana, Fatickchari Uttor, Chattogram", status: "Pending", cod: "770" },
+            { name: "TAUFIQ ELAHI", phone: "01762301387", address: "Majhira, B Block, Shajahanpur, Bogura", status: "Pending", cod: "770" },
+            { name: "SHERAZUL ISLAM", phone: "01309910684", address: "Joldhaka, Nilphamari", status: "Pending", cod: "770" },
+            { name: "MD.ARSHADUL HAQUE", phone: "01717473960", address: "Jamtola, Pirganj, Rangpur", status: "Pending", cod: "770" },
+            { name: "MD.JAHURUL ISLAM LITON", phone: "01718534973", address: "Char Bhurungamari, Natun Hat, Bhurungamari, Kurigram", status: "Pending", cod: "770" },
+            { name: "MD ABUL HASAN SHEKH", phone: "01915092124", address: "Sir Salimullah Medical College, Mitford, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD.KABIR CHOWDHURY", phone: "01727800786", address: "Ghatura Molla Bari, Milon Bazar, near mosque, Brahmanbaria Sadar, Brahmanbaria", status: "Pending", cod: "770" },
+            { name: "AHMED RAZA", phone: "01889929492", address: "Chattogram Anowara, Chaturi Choumuhoni Bazar, Kafco Center, Post Office: Mahal Khan Bazar, Karnaphuli, Uttar Bandar, 2no Ward, 1no Boirag Union Parishad", status: "Pending", cod: "770" },
+            { name: "SHAHIDUL ISLAM SOBUJ", phone: "01704066796", address: "Sundarban Courier, T&T Mor, Jajira, Shariatpur", status: "Pending", cod: "770" },
+            { name: "MD JAHIRUL ISLAM", phone: "01820366269", address: "Rangamati Sadur, Rangamati", status: "Pending", cod: "770" },
+            { name: "RASEL ISLAM", phone: "01791821159", address: "Jaldhaka, Nilphamari", status: "Pending", cod: "770" },
+            { name: "HELAL UDDIN", phone: "01811885885", address: "Sundarban Courier Service, Cox's Bazar", status: "Pending", cod: "770" },
+            { name: "AMZAD HOSSIN", phone: "01752301063", address: "Chirirbandar, Dinajpur", status: "Pending", cod: "770" },
+            { name: "MD. HAFIZUR ROHMAN", phone: "01832551872", address: "Chayani, Begumganj, Noakhali", status: "Pending", cod: "770" },
+            { name: "KAZI ABU BAKKAR SIDDIQUE", phone: "01870764659", address: "3/A, Lake Circus Girls School Road, Kalabagan, Dhanmondi", status: "Pending", cod: "770" },
+            { name: "SHAIKH TANVIR RAHMAN", phone: "01706707041", address: "Palashbari, Gaibandha", status: "Pending", cod: "770" },
+            { name: "MD DELWAR HOSSAIN MILON", phone: "01321667733", address: "47/48 S Haque Chamber, Majhir Ghat, Sadarghat, Chattogram 4100", status: "Pending", cod: "770" },
+            { name: "M.M FARUKUL ISLAM FARUK", phone: "01712881898", address: "Mohonpur, Monirampur, Jashore", status: "Pending", cod: "770" },
+            { name: "MD ABU HOSSAIN", phone: "01717242068", address: "Sundarban Courier Service, Dimla, Nilphamari", status: "Pending", cod: "770" },
+            { name: "MOHAMMAD HANIF", phone: "01890153347", address: "Bismillah House, Salauddin, Feni", status: "Pending", cod: "770" },
+            { name: "MD ZAMAL UDDIN", phone: "01819368836", address: "Senerhat Bazar, Lohagara, Chittagong", status: "Pending", cod: "770" },
+            { name: "MD HAFIZUR RAHMAN", phone: "01731477007", address: "Shyamnagar, Satkhira", status: "Pending", cod: "770" },
+            { name: "মো.হৃদয় হাসান", phone: "01792998126", address: "Kichok Bus Stand, Shibganj, Bogura", status: "Pending", cod: "770" },
+            { name: "RIDOY KUMAR", phone: "01602906067", address: "Mokamtola, Bogura", status: "Pending", cod: "770" },
+            { name: "SAMIL KHAN", phone: "01911749493", address: "Boalia, Rajshahi", status: "Pending", cod: "770" },
+            { name: "MD ALAMIN", phone: "01799773779", address: "Taltoli, Borguna", status: "Pending", cod: "770" },
+            { name: "MD RAFIQUL ISLAM", phone: "01967104552", address: "Achiar Bazar, Fulbari, Kurigram", status: "Pending", cod: "770" },
+            { name: "MD. SAIMUN", phone: "01713176361", address: "Shahjadpur, Dhaka", status: "Pending", cod: "770" },
+            { name: "EMRANUL HASAN", phone: "01568211765", address: "Pagla Bazar, Shantiganj, Sunamganj", status: "Pending", cod: "770" },
+            { name: "RAKHESH CHANDRA DAS", phone: "01740958388", address: "Sundarban Courier Service, Madhabpur, Habiganj", status: "Pending", cod: "770" },
+            { name: "সৈয়দ মোহাম্মদ মিজান", phone: "01837241978", address: "Raikhali Bazar, Raikhali, Kaptai, Rangamati", status: "Pending", cod: "770" },
+            { name: "MD ARAFAT", phone: "01571177366", address: "SA Poribohon, Uttara Dhaka, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD AL AMIN", phone: "01714589679", address: "Savar, Ashulia, Dhaka", status: "Pending", cod: "770" },
+            { name: "MOHAMMAD ANOWAR HOSSEN", phone: "01946602253", address: "Sitakunda Sundarban Courier, Sitakunda, Chattogram", status: "Pending", cod: "770" },
+            { name: "ABUL BASHAR", phone: "01979588748", address: "Daulatpur, Kusthia", status: "Pending", cod: "770" },
+            { name: "MD NAHID HASAN", phone: "01738197277", address: "Sofipur, Kaliakoir, Gazipur", status: "Pending", cod: "770" },
+            { name: "RUPAM TANCHANGYA", phone: "01924171824", address: "Rangamati Sadar, Rangamati", status: "Pending", cod: "770" },
+            { name: "MOHAMMOD ROMJAN AHMED", phone: "01920880765", address: "Dhobaura, Mymensingh", status: "Pending", cod: "770" },
+            { name: "MD:YEAMIN HOSSAIN", phone: "01868118232", address: "Rajshahi University Get, Panchbibi, Joypurhat", status: "Pending", cod: "770" },
+            { name: "MOSHI UD DOULA RUBEL", phone: "01814948062", address: "Sundarban Courier, Chhagalnaiya, Feni", status: "Pending", cod: "770" },
+            { name: "MD KAMRUZZAMAN", phone: "01613486678", address: "Sokti Faundasiion, Debidwar, Cumilla", status: "Pending", cod: "770" },
+            { name: "নাজমুল এইচ খান", phone: "01713802386", address: "P-20, Almadina Bakery, Dakkhin Badda, Badda, Dhaka-1212", status: "Pending", cod: "770" },
+            { name: "KHAIRUL KHANDAKER", phone: "01748373238", address: "Bhuapur, Tangail", status: "Pending", cod: "770" },
+            { name: "MD SADEK HOSSAIN", phone: "01734117978", address: "Keshabpur, Jessore", status: "Pending", cod: "770" },
+            { name: "S M NAYIM HASAN TITO", phone: "01944410501", address: "Lohagora, Narail", status: "Pending", cod: "770" },
+            { name: "MD.ATIQUR RAHMAN", phone: "01878929681", address: "Sreebordi, Sherpur (শেরপুর জেলা, শ্রীবরদী থানা)", status: "Pending", cod: "770" },
+            { name: "RAKIBUL HASAN", phone: "01865906322", address: "F-41, Mainroad, Eastern Housing, Mirpur, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD NAJIBUL RAHMAN NASIM", phone: "01828291316", address: "Lalpur, Natore", status: "Pending", cod: "770" },
+            { name: "ABDUL AHAD", phone: "01735018149", address: "Shibu Market, Fatulla, Narayanganj", status: "Pending", cod: "770" },
+            { name: "JOBAYER AL MASHRUK", phone: "01711021244", address: "State Fast Courier Service, Bhola Sadar, Bhola", status: "Pending", cod: "770" },
+            { name: "RIPON BISWAS", phone: "01775200280", address: "Tungipara, Gopalganj", status: "Pending", cod: "770" },
+            { name: "FORID SHEIKH", phone: "01310214602", address: "Borokashor, Valuka, Mymensingh", status: "Pending", cod: "770" },
+            { name: "MD AHSANUZZAMAN", phone: "01719488492", address: "Sundarbon, Dinajpur", status: "Pending", cod: "770" },
+            { name: "MD SAIFUL ISLAM", phone: "01606835634", address: "Napit Khali, Borguna", status: "Pending", cod: "770" },
+            { name: "MD HRIDOY HOSHEN", phone: "01700945463", address: "Dewanganj, Jamalpur", status: "Pending", cod: "770" },
+            { name: "MAMUN KISAR", phone: "01757266852", address: "Yatahara Bazar, College er Pashe, Gomostapur, Chapainawabganj", status: "Pending", cod: "770" },
+            { name: "ABDULLAH AL FAHAD", phone: "01613051796", address: "Sundarban Courier Service, Sarail, Brahmanbaria", status: "Pending", cod: "770" },
+            { name: "MD JAVED IQBAL", phone: "01711925351", address: "Rajshahi Sadar, Rajshahi", status: "Pending", cod: "770" },
+            { name: "MD NAZMUL ISLAM", phone: "01328624099", address: "Fulbari, Kurigram", status: "Pending", cod: "770" },
+            { name: "MD SAZZAD HOSSEN RIDOY", phone: "01996281255", address: "Dakbagla, Badpukuria, Jhenaidah Sadar, Jhenaidah", status: "Pending", cod: "770" },
+            { name: "SHORIFUL ISLAM SHAWON", phone: "01307216624", address: "Gazipur Sadar", status: "Pending", cod: "770" },
+            { name: "MD. EAKUB ALI", phone: "01405940510", address: "Durgapur, Rajshahi", status: "Pending", cod: "770" },
+            { name: "MD. RUHUL AMIN", phone: "01773894279", address: "Nilphamari Sadar, Nilphamari", status: "Pending", cod: "770" },
+            { name: "MD. NOYON SIKDER", phone: "01612423232", address: "Block-F, Road-8, Banassre, Dhaka", status: "Pending", cod: "770" },
+            { name: "SARUARE ALAM", phone: "01772527408", address: "Cox's Bazar Sadar, Cox's Bazar", status: "Pending", cod: "770" },
+            { name: "MD.MAHABUBUR RAHMAN", phone: "01785545719", address: "Jatiyo Sangbadik Songstha, Jhalokathi", status: "Pending", cod: "770" },
+            { name: "M SALMAN JAMODDAR", phone: "01931652276", address: "Messrs Salman Enterprise, Bitghar Union Parishad Road, Nabinagar, Brahmanbaria", status: "Pending", cod: "770" },
+            { name: "ARUP CHANDRA DEVNATH", phone: "01812625938", address: "Nalitabari Pourashava, Meyorjil, Nalitabari, Sherpur", status: "Pending", cod: "770" },
+            { name: "RAHI ISLAM", phone: "01799298682", address: "Nadia Fashion Shose, M Saifur Rahman Road, Moulvibazar Sadar, Moulvibazar", status: "Pending", cod: "770" },
+            { name: "MD ABU NAYEEM MAMUN", phone: "01886633103", address: "Lalkhan Bazar, Pahani Pitstop, Chattogram", status: "Pending", cod: "770" },
+            { name: "MD JASIM UDDIN", phone: "01716063591", address: "Gabtola, Amragachia, Mothbaria", status: "Pending", cod: "770" },
+            { name: "K M MASUD RANA", phone: "01511821486", address: "Sirajganj Press Club, Sirajganj Sadar, Sirajganj", status: "Pending", cod: "770" },
+            { name: "MD MARUF HOSSEN", phone: "01888758966", address: "Sannashi, Morrelganj, Bagerhut", status: "Pending", cod: "770" },
+            { name: "MD RASHED AHMED", phone: "01721485060", address: "Rajnagar, Moulvibazar", status: "Pending", cod: "770" },
+            { name: "MD ARIF", phone: "01712064668", address: "Sundarban Courier, Meherpur", status: "Pending", cod: "770" },
+            { name: "NURUZZAMAN SHAKIB", phone: "01911681205", address: "Konakhola, Keraniganj, Dhaka", status: "Pending", cod: "770" },
+            { name: "MUHAMMAD WAHIDUZZAMAN", phone: "01713531541", address: "Ananda Bazar, Post Podmodi, Baliakandi, Rajbari", status: "Pending", cod: "770" },
+            { name: "MD. SIHAB HOSSEN", phone: "01345935116", address: "Monpura, Bhola", status: "Pending", cod: "770" },
+            { name: "PRITOM DUTTA", phone: "01566057472", address: "Bandarban Sadar, Bandarban", status: "Pending", cod: "770" },
+            { name: "Q. S. ISLAM MUKTO", phone: "01711143793", address: "Sundarbon Courier, Khulna Sadar, Khulna", status: "Pending", cod: "770" },
+            { name: "NASIF BIN AZIZ", phone: "01879671092", address: "Company Gonj Upazila, Bosurhat, Sondorbon, Noakhali", status: "Pending", cod: "770" },
+            { name: "NURISLAM BISWAS", phone: "01732574886", address: "Barshapara, Kotalipara, Gopalgonj", status: "Pending", cod: "770" },
+            { name: "MD.AMRUL ISLAM", phone: "01757979904", address: "Pathao Courier Service, Monohardi, Narsingdi", status: "Pending", cod: "770" },
+            { name: "MD. HAFIZUR RAHMAN", phone: "01930181916", address: "Rayenda Bazar, Sharankhola, Bagerhat", status: "Pending", cod: "770" },
+            { name: "SHAMIM AHSAN", phone: "01308283166", address: "Mathbaria, Pirojpur Bus Stand, Sundarban Courier Service", status: "Pending", cod: "770" },
+            { name: "DIL MOHAMMAD RUHAN", phone: "01888644135", address: "Teknaf, Cox's Bazar", status: "Pending", cod: "770" },
+            { name: "MD UZZAL HOSSEN", phone: "01777120816", address: "Sundarban Courier, Baraigram, Natore", status: "Pending", cod: "770" },
+            { name: "MD: ABU SUFIAN", phone: "01872559678", address: "Jalalpur, Hasampur, Dakshin Surma, Sylhet", status: "Pending", cod: "770" },
+            { name: "MD.MONZURUL HASAN TALUKDER", phone: "01350146114", address: "Pangsha, Rajbari", status: "Pending", cod: "770" },
+            { name: "HABIBUR BOKSHI", phone: "01344171287", address: "State First Courier Service, Badarganj, Rangpur", status: "Pending", cod: "770" },
+            { name: "MOHAMMAD NASIR", phone: "01316304381", address: "Choufaldandi Union, Cox's Bazar Sadar, Cox's Bazar", status: "Pending", cod: "770" },
+            { name: "মোঃ এরশাদ মিয়া", phone: "01625807092", address: "Jamgora, Choytola, Ashulia, Savar, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD. RAJON AHMED", phone: "01783903129", address: "Gowala Bazar, Osmani Nagar, Sylhet", status: "Pending", cod: "770" },
+            { name: "MD SAKIB", phone: "01930217166", address: "Mirpur 10, Bebarashi Polli, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD.MEHERAZ HOSSAIN", phone: "01859666468", address: "Dotterhat, Noakhali Sadar, Noakhali", status: "Pending", cod: "770" },
+            { name: "MD MOZAMMEL HOSSAIN", phone: "01610186984", address: "Palli Bidyut, Nobinagar, Savar, Dhaka", status: "Pending", cod: "770" },
+            { name: "KAMRUL HASAN JULHAS", phone: "01950204624", address: "Hoq Super Market, Pur Jindabazar, Sylhet Sadar, Sylhet", status: "Pending", cod: "770" },
+            { name: "MD JALAL HOSSIAN", phone: "01843048283", address: "Bangalpada, Satihat, Manda, Naogaon", status: "Pending", cod: "770" },
+            { name: "ARIFUL ISLAM", phone: "01716524060", address: "Rajbari Sadar, Rajbari", status: "Pending", cod: "770" },
+            { name: "MUHAMMAD MADUDUR RAHMAN", phone: "01761657001", address: "Ghatail Thana Para, Ghatail, Tangail", status: "Pending", cod: "770" },
+            { name: "TANJIR HUSSAN RABIN", phone: "01342558535", address: "Foridpur, Lalabazar, South Surma, Sylhet", status: "Pending", cod: "770" },
+            { name: "FAHIM UDDIN", phone: "01866722003", address: "Panchhari, Khagrachari", status: "Pending", cod: "770" },
+            { name: "SAYED MOHAMMAD WALIULLA", phone: "01315988022", address: "Majbari, Kalukhali, Rajbari", status: "Pending", cod: "770" },
+            { name: "MOHAMMAD MAMUN UDDIN", phone: "01822223004", address: "Ochkhali Bazar, Hatiya, Noakhali", status: "Pending", cod: "770" },
+            { name: "DEWAN MASUKUR RAHMAN", phone: "01716562500", address: "Nazifa Enterprise, Habiganj Road, Sreemangal, Moulvibazar", status: "Pending", cod: "770" },
+            { name: "MD BADRUL ISLAM", phone: "01740901188", address: "House No-299, Sher E Bangla Road, First Lane, Galachipa, Patuakhali", status: "Pending", cod: "770" },
+            { name: "MD SIRAGUL ISLAM", phone: "01714614284", address: "Kapasia, Gazipur", status: "Pending", cod: "770" },
+            { name: "REJAUL KORIM", phone: "01717611792", address: "Ulipur, Kurigram", status: "Pending", cod: "770" },
+            { name: "MD.FORHAD HOSSEN", phone: "01750354908", address: "Ulail, Savar, Dhaka", status: "Pending", cod: "770" },
+            { name: "QUAZI REZWAN HOSSAIN SUN", phone: "01718835542", address: "Natore Sadar, Natore", status: "Pending", cod: "770" },
+            { name: "MD REJAUL KORIM", phone: "01717187971", address: "Patharia Bazar, Shantiganj, Sunamganj", status: "Pending", cod: "770" },
+            { name: "MD JAMAL AHEAD", phone: "01871782731", address: "Bagicha Bazar, Bishwanath, Sylhet", status: "Pending", cod: "770" },
+            { name: "MD.OMOR ALI MOLLAH", phone: "01729837893", address: "Sundarban Courier, Baroshir Road, Kaligonj, Gazipur", status: "Pending", cod: "770" },
+            { name: "MD SHAKIB MAHAMUD", phone: "01762506476", address: "Rajbari Sadar, Rajbari", status: "Pending", cod: "770" },
+            { name: "MD ATIKUL ISLAM", phone: "01759115352", address: "Hajiganj Upazila Quarter, Chandpur", status: "Pending", cod: "770" },
+            { name: "MD NAHIDUR RAHMAN SHAMIM", phone: "01885787907", address: "Manikganj Sadar, Manikganj", status: "Pending", cod: "770" },
+            { name: "MD. RABBI HASAN", phone: "01625511276", address: "Thanapara, Chilmari, Kurigram", status: "Pending", cod: "770" },
+            { name: "MD ASRAFUL ALAM (ISMAIL ASRAF)", phone: "01687919484", address: "Mishonmor, Madinapara, Lalmonirhat Sadar, Lalmonirhat", status: "Pending", cod: "770" },
+            { name: "SOPON CHANDRA ACHARJAY", phone: "01754284732", address: "North Badda, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD RABBI RAHMAN", phone: "01614653831", address: "Sundarban Courier Service, Nilphamari Chourangi Mor, Nilphamari Sadar, Nilphamari", status: "Pending", cod: "770" },
+            { name: "FARUQUE HOSSAIN", phone: "01700744189", address: "168 East Rajabazar, Farmgate, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD RABIUL", phone: "01743144867", address: "Rampura, Dhaka", status: "Pending", cod: "770" },
+            { name: "APARAJIT BISWAS APU", phone: "01767900921", address: "Sundarban Currier, Madhabpur, Habiganj", status: "Pending", cod: "770" },
+            { name: "SHAH MD ALI HASAN", phone: "01310273738", address: "Nakla, Sherpur", status: "Pending", cod: "770" },
+            { name: "H S M SHAHEEN SARWOR", phone: "01716422226", address: "Lakecity Concord, Khilkhat, Dhaka", status: "Pending", cod: "770" },
+            { name: "RAHAT MAMUN", phone: "01818439914", address: "Sundarban Courier Service, Sonargoan, Narayanganj", status: "Pending", cod: "770" },
+            { name: "BISHOWONATHBRAMON", phone: "01600306538", address: "Uttar, Thakurgaon, Thakurgaon", status: "Pending", cod: "770" },
+            { name: "MD SAYAD MIA", phone: "01820260912", address: "CIPEZ Sundarban, Chattogram", status: "Pending", cod: "770" },
+            { name: "MD ALIMUN", phone: "01748486630", address: "Kendua, Netrokona", status: "Pending", cod: "770" },
+            { name: "MD MAHEDI HASSAN", phone: "01725378462", address: "Hazirhat, Monpura, Bhola", status: "Pending", cod: "770" },
+            { name: "MOSHTAK AHMED SHAMIM", phone: "01712759298", address: "Kathalia, Jhalakathi", status: "Pending", cod: "770" },
+            { name: "MD ABDUS SOBUR", phone: "01719261342", address: "Satkhira Sodor, Satkhira", status: "Pending", cod: "770" },
+            { name: "MOHAMMAD REASAT HOSSAION", phone: "01987989880", address: "Narundi, Jamalpur Sadar, Jamalpur", status: "Pending", cod: "770" },
+            { name: "MD MASHIUR ISLAM", phone: "01774700460", address: "Parbatipur, Dinajpur", status: "Pending", cod: "770" },
+            { name: "MD SHAKUR ISLAM", phone: "01711100611", address: "33 Topkhana Road, Meherba Plaza, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD. MOMINUL ISLAM DIPU", phone: "01793855554", address: "Gaibandha Sadar, Gaibandha", status: "Pending", cod: "770" },
+            { name: "SA SAJON", phone: "01703605660", address: "Rahim Tower, Subhanighat, Sylhet Sadar", status: "Pending", cod: "770" },
+            { name: "MD MONJIDUL ISLAM", phone: "01779882941", address: "Kamrangirchar, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD NUR HOSSEN (RASHED)", phone: "01890080139", address: "Oxygen Bajizid, Chattogram", status: "Pending", cod: "770" },
+            { name: "MD MORSALIN ALI", phone: "01619737292", address: "Sundarban Curious, Hili Sakha, Hakimpur, Dinajpur", status: "Pending", cod: "770" },
+            { name: "MD ZOHIR RAYHAN", phone: "01568483625", address: "Nothullabad, Barishal", status: "Pending", cod: "770" },
+            { name: "AFSAR KHAN", phone: "01815293246", address: "Stead Fast, Chandpur Sadar, Chandpur", status: "Pending", cod: "770" },
+            { name: "MD.RIAZ HOSSEN", phone: "01716568949", address: "Nijampur, Mohipur, Kalapara, Patuakhali", status: "Pending", cod: "770" },
+            { name: "MD MOHIUDDIN", phone: "01712996172", address: "Sunamganj Sadar, Sunamganj", status: "Pending", cod: "770" },
+            { name: "MD SIHAB ISLAM", phone: "01727474492", address: "Dimla, Nilphamari", status: "Pending", cod: "770" },
+            { name: "SAIB MOLLAH", phone: "01790453558", address: "Godaichor Mor, Palli Bidyut Kendra, Madhabdi, Narsingdi", status: "Pending", cod: "770" },
+            { name: "MD SIDDEKUR RAHMAN", phone: "01875252556", address: "Umdar Para, Uttar Airport, Sylhet Sadar, Sylhet", status: "Pending", cod: "770" },
+            { name: "MD. FARUK HOSSAIN", phone: "01712095926", address: "Jilbari, Rajbari, Nesarabad, Pirojpur", status: "Pending", cod: "770" },
+            { name: "আবদুল করিম", phone: "01881499109", address: "Karim, Wireless Colony, Pahartali Degree College er Samne, Khulshi, Chattogram", status: "Pending", cod: "770" },
+            { name: "MD HABIBUR RAHMAN", phone: "01722586635", address: "Ittahata Raster Matha, Gazipur-Tangail Highway, Basan, Gazipur Sadar, Gazipur", status: "Pending", cod: "770" },
+            { name: "MUSTAFIJUR RAHAMAN", phone: "01768749000", address: "Sadar, Mymensingh", status: "Pending", cod: "770" },
+            { name: "KAZI MOYNUL ALAM", phone: "01641503328", address: "Kafela Bus Stand (Tek), Hizla, Barishal", status: "Pending", cod: "770" },
+            { name: "ANAMUL HAQUE", phone: "01922979390", address: "Shalchura, Rangtia, Jhenaigati, Sherpur", status: "Pending", cod: "770" },
+            { name: "NUR HOSSAIN", phone: "01830273356", address: "Parsuram, Feni", status: "Pending", cod: "770" },
+            { name: "MD LIAKAT ALI", phone: "01751465662", address: "Panchagarh Sadar, Panchagarh", status: "Pending", cod: "770" },
+            { name: "MD HARUN UR RASHID", phone: "01851444372", address: "Sundarban, Ukhiya, Coxsbazar", status: "Pending", cod: "770" },
+            { name: "MD JAKIR HOSSAIN", phone: "01737200221", address: "Thakurgaon Sadar, Thakurgaon", status: "Pending", cod: "770" },
+            { name: "RAJIBUL HOSSAIN", phone: "01717916807", address: "Nolta, Kaliganj, Satkhira", status: "Pending", cod: "770" },
+            { name: "SM.ALAMGIR CHAND", phone: "01774299255", address: "Sundarban Courier, Santhia Bazar, Pabna", status: "Pending", cod: "770" },
+            { name: "HIFZUL ISLAM", phone: "01602201843", address: "Moulvibazar Sadar, Sunamganj", status: "Pending", cod: "770" },
+            { name: "MD. ANOWAR HOSSAIN", phone: "01615839590", address: "Tarail Bazar, Tarail, Kishoreganj", status: "Pending", cod: "770" },
+            { name: "ZIAM AHMED", phone: "01790733893", address: "Kurgaon Puraton Para, Nobinogor, Saver, Dhaka", status: "Pending", cod: "770" },
+            { name: "MD. GULAM MOSTAFA", phone: "01557105950", address: "Rangamati Sadar, Rangamati", status: "Pending", cod: "770" },
+            { name: "AKASH MOLLA", phone: "01604146729", address: "Keraniganj, Kadamtali, Kaliganj, Faridpur Sadar, Faridpur", status: "Pending", cod: "770" },
+            { name: "RAFIQUL ISLAM RAFIQU", phone: "01742590609", address: "Rahmanania Super Market, Debidwar New Market, Debidwar, Cumilla", status: "Pending", cod: "770" },
+            { name: "FORIDUL ISLAM", phone: "01762926292", address: "Kumarkhali, Kushtia", status: "Pending", cod: "770" },
+            { name: "MD JAHIRUL ISLAM", phone: "01705653009", address: "Sundarban Courier, Kandirpar Branch, Cumilla", status: "Pending", cod: "770" },
+            { name: "ALROKON", phone: "01859361010", address: "Al Rokon, Gauripur, BRTC Bus Counter, Daudkandi, Cumilla", status: "Pending", cod: "770" },
+            { name: "MD SHORAB HOSSAIN RAJU", phone: "01972632201", address: "Kaliganj, Jhenaidah", status: "Pending", cod: "770" },
+            { name: "MD. MAHBUB ALAM SALIM", phone: "01855190540", address: "Sundarban Courier Service, Chatak, Sunamganj", status: "Pending", cod: "770" },
+            { name: "S.M.RASHEDUJJAMAN", phone: "01910674137", address: "Amadi, Koyra, Khulna", status: "Pending", cod: "770" },
+            { name: "MD HANIF", phone: "01783721596", address: "Chatkhil Press Club, Chatkhil, Noakhali", status: "Pending", cod: "770" },
+            { name: "MD SHAH ALAM CHOWDHURY", phone: "01572556981", address: "Sundarbans Courier, Kulaura, Moulvibazar", status: "Pending", cod: "770" },
+            { name: "MD:FAZLE ALAHI", phone: "01723729289", address: "Arazi Sakoa, Sakoa, Boda, Panchagarh", status: "Pending", cod: "770" },
+            { name: "MD NAZMOL HASAN", phone: "01710543050", address: "Bahuria, Nalua, Sakhipur, Tangail", status: "Pending", cod: "770" },
+            { name: "MOSEH UDDIN", phone: "01840534956", address: "Munsiganj Bazar, Komol Nogor, Lakshmipur", status: "Pending", cod: "770" }
+        ];
+
+        function normalizePhone(input) {
+            const bnToEn = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+            let cleaned = input.replace(/[০-৯]/g, d => bnToEn[d]).replace(/[^0-9]/g, '');
+            if (cleaned.startsWith('880')) cleaned = '0' + cleaned.slice(3);
+            if (cleaned.length === 10 && !cleaned.startsWith('0')) cleaned = '0' + cleaned;
+            return cleaned;
+        }
+
+        function enrichParcelRecord(record, index) {
+            const addrLower = record.address.toLowerCase();
+            let courier = "Steadfast Courier";
+            let trackingLink = "https://steadfast.com.bd/t/";
+
+            if (addrLower.includes("sundarban") || addrLower.includes("sundarbon") || addrLower.includes("sundor bon") || addrLower.includes("sondorbon")) {
+                courier = "Sundarban Courier Service";
+                trackingLink = "https://tracking.sundarbancourierltd.com/";
+            } else if (addrLower.includes("pathao")) {
+                courier = "Pathao Courier";
+                trackingLink = "https://merchant.pathao.com/tracking";
+            } else if (addrLower.includes("sa poribohon")) {
+                courier = "S.A Paribahan";
+                trackingLink = "https://www.saparibahan.com/";
+            }
+
+            const parts = record.address.split(',').map(p => p.trim()).filter(Boolean);
+            const districtUpazila = parts.length >= 2
+                ? `${parts[parts.length - 2]}, ${parts[parts.length - 1]}`
+                : record.address;
+
+            const trackingCode = `JRB-2026-${String(1001 + index).padStart(4, '0')}`;
+
+            return {
+                ...record,
+                courier,
+                districtUpazila,
+                trackingCode,
+                bookingDate: "১১ ডিসেম্বর, ২০২৬",
+                trackingLink: courier === "Steadfast Courier" ? `${trackingLink}${trackingCode}` : trackingLink
+            };
+        }
+
+        const parcelDatabase = rawParcelData.map((item, idx) => enrichParcelRecord(item, idx));
+
+        function quickSearch(phone) {
+            document.getElementById('phoneInput').value = phone;
+            handleSearch(phone);
+        }
+
+        function handleSearch(rawQuery) {
+            const normalized = normalizePhone(rawQuery);
+            const resultContainer = document.getElementById('resultContainer');
+            const notFoundContainer = document.getElementById('notFoundContainer');
+
+            const match = parcelDatabase.find(item => normalizePhone(item.phone) === normalized);
+
+            if (!match) {
+                resultContainer.classList.add('hidden');
+                notFoundContainer.classList.remove('hidden');
+                notFoundContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                if (!userStoppedManually) {
+                    speakSentenceList([
+                        "দুঃখিত! এই মোবাইল নম্বরে কোনো পার্সেল পাওয়া যায়নি। অনুগ্রহ করে সঠিক এগারো ডিজিটের মোবাইল নম্বর দিয়ে আবার চেষ্টা করুন।"
+                    ], 0);
+                }
+                return;
+            }
+
+            notFoundContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+
+            resultContainer.innerHTML = `
+                <div class="space-y-6">
+                    <!-- Urgent Parcel Acceptance Callout Banner -->
+                    <div class="rounded-2xl bg-gradient-to-r from-amber-500/20 via-rose-600/20 to-amber-500/20 border-2 border-amber-400/70 p-5 sm:p-6 shadow-xl">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 shadow-lg">
+                                <i data-lucide="package-open" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 text-xs font-extrabold uppercase">পার্সেল বুকিং সম্পন্ন ও পথে রয়েছে</span>
+                                    <span class="text-xs text-amber-300 font-semibold">COD পরিমাণ: ${match.cod} টাকা</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">
+                                    সম্মানিত <span class="text-amber-300">${match.name}</span>, অনুগ্রহ করে দ্রুত আপনার পার্সেলটি গ্রহণ করুন!
+                                </h3>
+                                <p class="text-sm text-slate-200 mt-1 leading-relaxed">
+                                    পার্সেলটি হাতে পাওয়ার পরে সংবাদ আপলোড থেকে শুরু করে ফটোকার্ড তৈরি, প্রেস আইডি কার্ড সক্রিয়করণ এবং প্রশাসনিক থেকে শুরু করে প্রতিটি বিষয় আপনাকে ধাপে ধাপে বুঝিয়ে দেওয়া হবে। তাই দয়া করে দ্রুত পার্সেলটি গ্রহণ করবেন।
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Courier Parcel Details Card -->
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl">
+                        <div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">প্রথম ধাপ</span>
+                                <h4 class="text-lg font-bold text-white">কুরিয়ার পার্সেলের বিস্তারিত তথ্য</h4>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                                ইন ট্রানজিট / ডেলিভারি অপেক্ষমাণ (${match.status})
+                            </span>
+                        </div>
+
+                        <!-- 4-Step Visual Progress Tracker -->
+                        <div class="px-6 py-5 bg-slate-900/40 border-b border-slate-800/80">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                                <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
+                                    <div class="font-bold flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Booked</div>
+                                    <div class="text-slate-300 mt-0.5">পার্সেল বুকিং সম্পন্ন</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/50 text-amber-300">
+                                    <div class="font-bold flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4"></i> In Transit</div>
+                                    <div class="text-slate-200 mt-0.5">পার্সেল পথে রয়েছে</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 text-slate-400">
+                                    <div class="font-bold flex items-center gap-1.5"><i data-lucide="navigation" class="w-4 h-4"></i> Out for Delivery</div>
+                                    <div class="mt-0.5">ডেলিভারির জন্য বের হবে</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 text-slate-400">
+                                    <div class="font-bold flex items-center gap-1.5"><i data-lucide="package-check" class="w-4 h-4"></i> Delivered</div>
+                                    <div class="mt-0.5">পার্সেল গ্রহণ সম্পন্ন</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Info Grid -->
+                        <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">প্রাপকের নাম</span>
+                                <span class="text-base font-bold text-white mt-0.5 block">${match.name}</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">নিবন্ধিত মোবাইল নম্বর</span>
+                                <span class="text-base font-bold text-emerald-400 mt-0.5 block">${match.phone}</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">জেলা ও উপজেলা</span>
+                                <span class="text-base font-semibold text-slate-200 mt-0.5 block">${match.districtUpazila}</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">কুরিয়ার কোম্পানির নাম</span>
+                                <span class="text-base font-bold text-sky-400 mt-0.5 block">${match.courier}</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 sm:col-span-2">
+                                <span class="text-xs text-slate-400 block">সম্পূর্ণ ডেলিভারি ঠিকানা</span>
+                                <span class="text-base font-medium text-white mt-0.5 block">${match.address}</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">পার্সেল ট্র্যাকিং নম্বর</span>
+                                <span class="text-base font-mono font-bold text-amber-300 mt-0.5 block">${match.trackingCode}</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">বুকিংয়ের তারিখ</span>
+                                <span class="text-base font-semibold text-slate-200 mt-0.5 block">${match.bookingDate}</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">ডেলিভারি চার্জ / COD পরিমাণ</span>
+                                <span class="text-base font-bold text-rose-400 mt-0.5 block">${match.cod} টাকা (Cash on Delivery)</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 flex flex-col justify-center">
+                                <span class="text-xs text-slate-400 block mb-1">কুরিয়ার ট্র্যাকিং লিংক</span>
+                                <a href="${match.trackingLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-sky-400 hover:text-sky-300 underline">
+                                    <span>লাইভ কুরিয়ার ট্র্যাকিং দেখুন</span>
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Benefits & Post-Delivery Onboarding Roadmap -->
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-emerald-500/30 shadow-2xl">
+                        <div class="bg-gradient-to-r from-emerald-950/90 to-slate-900 px-6 py-4 border-b border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">দ্বিতীয় ধাপ</span>
+                                <h4 class="text-lg font-bold text-white">পার্সেল গ্রহণের পর আপনার জন্য কী কী সুবিধা ও প্রশিক্ষণ রয়েছে</h4>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-5">
+                            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-200 text-sm sm:text-base leading-relaxed">
+                                <strong class="text-emerald-400">বিশেষ নির্দেশনা:</strong> পার্সেলটি হাতে পাওয়ার পরপরই আমাদের প্রতিনিধি সাপোর্ট টিমের মাধ্যমে আপনার <strong>নিজস্ব সাংবাদিক অ্যাকাউন্ট</strong> সক্রিয় করা হবে এবং <strong>সংবাদ আপলোড, ফটোকার্ড তৈরি, QR ভেরিফাইড প্রেস আইডি কার্ড ব্যবহার এবং প্রশাসনিক ও মাঠপর্যায়ের সাংবাদিকতার প্রতিটি নিয়ম</strong> হাতে-কলমে বুঝিয়ে দেওয়া হবে। পাশাপাশি আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-sm">
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+                                    <div class="font-bold text-indigo-400 mb-1">🤖 AI নিউজরুম ও অটোমেশন</div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">AI নিউজ রাইটিং, অডিও-ভিডিও সংবাদ আপলোড, স্বয়ংক্রিয় QR Code এবং নিজস্ব ড্যাশবোর্ড থেকে সংবাদ প্রকাশ।</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+                                    <div class="font-bold text-rose-400 mb-1">🖼️ ফটোকার্ড ও সোশ্যাল মিডিয়া</div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">আনলিমিটেড ফটোকার্ড টেমপ্লেট, বিজ্ঞাপন প্রদর্শন, ডিজিটাল পেপার কাটিং ও Facebook Share Branding।</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+                                    <div class="font-bold text-emerald-400 mb-1">🪪 QR ভেরিফাইড ডিজিটাল ID</div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">অনলাইন ভেরিফিকেশন সুবিধাযুক্ত অফিশিয়াল প্রেস আইডি কার্ড, OTP নিরাপত্তা ও জেলা-উপজেলা প্রোফাইল।</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+                                    <div class="font-bold text-amber-400 mb-1">📺 লাইভ টিভি ও মাল্টিমিডিয়া</div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">Live TV, IPTV, Online Radio, ফটো স্টোরি এবং জেলা-উপজেলা ভিত্তিক বিশেষ প্রতিবেদন প্রকাশ।</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+                                    <div class="font-bold text-sky-400 mb-1">⚖️ প্রশাসনিক ও পেশাগত গাইডলাইন</div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">সংবাদ সংগ্রহের নীতিমালা, পেশাগত প্রশিক্ষণ, অভিযোগ ব্যবস্থাপনা ও প্রাতিষ্ঠানিক প্রত্যয়ন সহযোগিতা।</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+                                    <div class="font-bold text-purple-400 mb-1">🚀 ১০০+ ডিজিটাল টুলস</div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">পার্সেল গ্রহণের পর ধাপে ধাপে আপনার ড্যাশবোর্ডে সব আধুনিক টুলস ও প্রশিক্ষণ উন্মুক্ত করে দেওয়া হবে।</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-800">
+                                <p class="text-xs text-amber-300 font-medium">
+                                    * কুরিয়ার ডেলিভারি ম্যানের কল রিসিভ করে পার্সেলটি বুঝে নিন এবং সাপোর্ট টিমকে জানান।
+                                </p>
+                                <a href="#instructions-section" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition">
+                                    <span>পার্সেল গ্রহণের নিয়মাবলি দেখুন</span>
+                                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            lucide.createIcons();
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            if (!userStoppedManually) {
+                speakSentenceList([
+                    `সম্মানিত ${match.name}, আপনার পার্সেলের তথ্য পাওয়া গেছে।`,
+                    `আপনার পার্সেলটি ${match.courier} এর মাধ্যমে পাঠানো হয়েছে এবং বর্তমানে পথে রয়েছে। নির্ধারিত সিওডি পরিমাণ ${match.cod} টাকা।`,
+                    "পার্সেলটি হাতে পাওয়ার পরে সংবাদ আপলোড থেকে শুরু করে প্রতিটি জিনিস বুঝিয়ে দেওয়া হবে এবং প্রশাসনিক থেকে শুরু করে সবকিছু তাই দয়া করে দ্রুত পার্সেলটি গ্রহণ করবেন।",
+                    "আমাদের প্রতিষ্ঠান গণপ্রজাতন্ত্রী বাংলাদেশ সরকার দ্বারা নিবন্ধিত নির্বাচন পর্যবেক্ষণ কার্ড শীঘ্রই প্রদান করা হবে নির্বাচনের আগে নির্বাচন কমিশন থেকে।"
+                ], 0);
+            }
+        }
+
+        document.getElementById('trackingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const query = document.getElementById('phoneInput').value;
+            handleSearch(query);
+        });
+
+        lucide.createIcons();
+    </script>
 </body>
 </html>
-
